@@ -2,12 +2,12 @@ import { Routes } from '@angular/router';
 import {Accueil} from './website/accueil/accueil';
 import {About} from './website/about/about';
 import { Contact } from './website/contact/contact';
-import { Login } from './login/login';
+import { Login } from './auth/login/login';
 import { Faq } from './website/faq/faq';
 
-import { Dashbord } from './dashbord/dashbord';
-import { DemandeDemo } from './demande-demo/demande-demo';
-import { ForgotPassword } from './forgot-password/forgot-password';
+import { Dashboard } from './dashbord/dashboard';
+import { DemandeDemo } from './auth/demande-demo/demande-demo';
+import { ForgotPassword } from './auth/forgot-password/forgot-password';
 
 export const routes: Routes = [
    {
@@ -45,11 +45,7 @@ export const routes: Routes = [
     path: 'register',
     component: DemandeDemo
   },
-  {
-    title: 'Planium | dashbord',
-    path: 'dashbord',
-    component: Dashbord
-  },
+ 
   {
     title: 'Planium | fotgot-password',
     path: 'forgot-password',

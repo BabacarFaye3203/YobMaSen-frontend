@@ -1,0 +1,600 @@
+<!-- dashboard.component.html -->
+<div class="dashboard">
+  <!-- Top Navigation -->
+  <nav class="dashboard-nav navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <div class="container-fluid">
+      <!-- Menu Toggle -->
+      <button class="navbar-toggler" type="button" (click)="toggleSidebar()">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Search -->
+      <div class="search-container d-none d-lg-flex">
+        <div class="input-group">
+          <span class="input-group-text bg-light border-0">
+            <i class="bi bi-search text-muted"></i>
+          </span>
+          <input 
+            type="text" 
+            class="form-control border-0 bg-light" 
+            placeholder="Rechercher..."
+          >
+        </div>
+      </div>
+
+      <!-- Right Side Actions -->
+      <div class="d-flex align-items-center ms-auto">
+        <!-- Notifications -->
+        <div class="dropdown me-3">
+          <button class="btn btn-light btn-icon position-relative" data-bs-toggle="dropdown">
+            <i class="bi bi-bell"></i>
+            @if (unreadNotifications > 0) {
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                {{ unreadNotifications }}
+              </span>
+            }
+          </button>
+          <div class="dropdown-menu dropdown-menu-end shadow border-0" style="width: 320px;">
+            <div class="p-3 border-bottom">
+              <h6 class="mb-0">Notifications</h6>
+            </div>
+            <div class="notification-list" style="max-height: 300px; overflow-y: auto;">
+              @for (notification of notifications; track notification.id) {
+                <a href="javascript:void(0)" class="dropdown-item d-flex py-3 border-bottom" 
+                   [class.unread]="!notification.read">
+                  <div class="flex-shrink-0 me-3">
+                    <div class="notification-icon rounded-circle bg-primary bg-opacity-10 p-2">
+                      <i [class]="notification.icon" class="text-primary"></i>
+                    </div>
+                  </div>
+                  <div class="flex-grow-1">
+                    <p class="mb-1 small">{{ notification.message }}</p>
+                    <p class="text-muted small mb-0">{{ notification.time }}</p>
+                  </div>
+                </a>
+              }
+            </div>
+            <div class="p-3 border-top">
+              <a href="javascript:void(0)" class="text-primary small text-decoration-none">
+                Voir toutes les notifications
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dropdown me-3">
+          <button class="btn btn-primary btn-icon" data-bs-toggle="dropdown">
+            <i class="bi bi-plus-lg"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end shadow border-0">
+            <h6 class="dropdown-header">Actions rapides</h6>
+            <a class="dropdown-item" href="javascript:void(0)" (click)="createNewPlan()">
+              <i class="bi bi-credit-card me-2"></i>Nouveau plan
+            </a>
+            <a class="dropdown-item" href="javascript:void(0)" (click)="addNewCustomer()">
+              <i class="bi bi-person-plus me-2"></i>Nouveau client
+            </a>
+            <a class="dropdown-item" href="javascript:void(0)" (click)="generateReport()">
+              <i class="bi bi-file-earmark-text me-2"></i>Générer rapport
+            </a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="javascript:void(0)" (click)="openSettings()">
+              <i class="bi bi-gear me-2"></i>Paramètres
+            </a>
+          </div>
+        </div>
+
+        <!-- User Menu -->
+        <div class="dropdown">
+          <button class="btn btn-light d-flex align-items-center" data-bs-toggle="dropdown">
+            <div class="user-avatar me-2">
+              <img [src]="getUserAvatar()" alt="User" class="rounded-circle" width="32" height="32">
+            </div>
+            <span class="d-none d-md-inline">{{ currentUser?.name }}</span>
+            <i class="bi bi-chevron-down ms-1 small"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end shadow border-0">
+            <div class="p-3 border-bottom">
+              <div class="d-flex align-items-center">
+                <img [src]="getUserAvatar()" alt="User" class="rounded-circle me-2" width="40" height="40">
+                <div>
+                  <h6 class="mb-0">{{ currentUser?.name }}</h6>
+                  <p class="text-muted small mb-0">{{ currentUser?.email }}</p>
+                </div>
+              </div>
+            </div>
+            <a class="dropdown-item" href="javascript:void(0)" routerLink="/profile">
+              <i class="bi bi-person me-2"></i>Mon profil
+            </a>
+            <a class="dropdown-item" href="javascript:void(0)" (click)="openSettings()">
+              <i class="bi bi-gear me-2"></i>Paramètres
+            </a>
+            <a class="dropdown-item" href="javascript:void(0)" (click)="showBilling()">
+              <i class="bi bi-credit-card me-2"></i>Facturation
+            </a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item text-danger" href="javascript:void(0)" (click)="logout()">
+              <i class="bi bi-box-arrow-right me-2"></i>Déconnexion
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="dashboard-content">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" [class.collapsed]="sidebarCollapsed">
+      <div class="sidebar-header">
+        <a routerLink="/dashboard" class="navbar-brand fw-bold text-primary">
+          @if (!sidebarCollapsed) {
+            <i class="bi bi-diagram-3 me-2"></i>Planium
+          } @else {
+            <i class="bi bi-diagram-3"></i>
+          }
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav flex-column">
+          <!-- Dashboard -->
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/dashboard" routerLinkActive="active">
+              <i class="bi bi-speedometer2"></i>
+              @if (!sidebarCollapsed) {
+                <span>Tableau de bord</span>
+              }
+            </a>
+          </li>
+
+          <!-- Abonnements -->
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/subscriptions" routerLinkActive="active">
+              <i class="bi bi-credit-card"></i>
+              @if (!sidebarCollapsed) {
+                <span>Abonnements</span>
+                <span class="badge bg-primary ms-auto">{{ subscriptionStats?.active || 0 }}</span>
+              }
+            </a>
+          </li>
+
+          <!-- Clients -->
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customers" routerLinkActive="active">
+              <i class="bi bi-people"></i>
+              @if (!sidebarCollapsed) {
+                <span>Clients</span>
+                <span class="badge bg-success ms-auto">{{ customerStats?.total || 0 }}</span>
+              }
+            </a>
+          </li>
+
+          <!-- Facturation -->
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/billing" routerLinkActive="active">
+              <i class="bi bi-cash-coin"></i>
+              @if (!sidebarCollapsed) {
+                <span>Facturation</span>
+                <span class="badge bg-warning ms-auto">{{ billingStats?.pending || 0 }}</span>
+              }
+            </a>
+          </li>
+
+          <!-- Analytics -->
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/analytics" routerLinkActive="active">
+              <i class="bi bi-graph-up"></i>
+              @if (!sidebarCollapsed) {
+                <span>Analytics</span>
+              }
+            </a>
+          </li>
+
+          <!-- Intégrations -->
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/integrations" routerLinkActive="active">
+              <i class="bi bi-plug"></i>
+              @if (!sidebarCollapsed) {
+                <span>Intégrations</span>
+                <span class="badge bg-info ms-auto">{{ integrationStats?.active || 0 }}</span>
+              }
+            </a>
+          </li>
+
+          <li class="nav-item sidebar-divider">
+            <hr>
+          </li>
+
+          <!-- Support -->
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/support" routerLinkActive="active">
+              <i class="bi bi-headset"></i>
+              @if (!sidebarCollapsed) {
+                <span>Support</span>
+                <span class="badge bg-danger ms-auto">{{ supportStats?.open || 0 }}</span>
+              }
+            </a>
+          </li>
+
+          <!-- Paramètres -->
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/settings" routerLinkActive="active">
+              <i class="bi bi-gear"></i>
+              @if (!sidebarCollapsed) {
+                <span>Paramètres</span>
+              }
+            </a>
+          </li>
+
+          <!-- Documentation -->
+          <li class="nav-item">
+            <a class="nav-link" href="/docs" target="_blank">
+              <i class="bi bi-file-earmark-text"></i>
+              @if (!sidebarCollapsed) {
+                <span>Documentation</span>
+              }
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <!-- Current Plan -->
+        <div class="current-plan" [class.collapsed]="sidebarCollapsed">
+          <div class="plan-header">
+            <i class="bi bi-shield-check text-success"></i>
+            @if (!sidebarCollapsed) {
+              <span class="small fw-medium">Plan Pro</span>
+            }
+          </div>
+          @if (!sidebarCollapsed) {
+            <div class="plan-progress">
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Utilisation</span>
+                <span class="fw-medium">75%</span>
+              </div>
+              <div class="progress" style="height: 4px;">
+                <div class="progress-bar bg-primary" style="width: 75%"></div>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline-primary w-100 mt-2" (click)="upgradePlan()">
+              Mettre à niveau
+            </button>
+          }
+        </div>
+
+        <!-- Toggle Sidebar -->
+        <button class="btn btn-light btn-sm sidebar-toggle" (click)="toggleSidebar()">
+          <i class="bi" [class]="sidebarCollapsed ? 'bi-chevron-right' : 'bi-chevron-left'"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="dashboard-main" [class.sidebar-collapsed]="sidebarCollapsed">
+      <div class="container-fluid py-4">
+        <!-- Page Header -->
+        <div class="dashboard-header mb-4">
+          <div class="row align-items-center">
+            <div class="col">
+              <h1 class="h2 fw-bold mb-2">Tableau de bord</h1>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                  <li class="breadcrumb-item"><a routerLink="/dashboard">Accueil</a></li>
+                  <li class="breadcrumb-item active">Tableau de bord</li>
+                </ol>
+              </nav>
+            </div>
+            <div class="col-auto">
+              <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary" (click)="refreshData()">
+                  <i class="bi bi-arrow-clockwise"></i>
+                  <span class="d-none d-md-inline ms-1">Actualiser</span>
+                </button>
+                <button class="btn btn-primary" (click)="exportData()">
+                  <i class="bi bi-download"></i>
+                  <span class="d-none d-md-inline ms-1">Exporter</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+          <!-- MRR -->
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h6 class="card-subtitle text-muted">MRR</h6>
+                    <h3 class="card-title fw-bold mb-0">{{ formatCurrency(stats.mrr) }}</h3>
+                  </div>
+                  <div class="stat-icon bg-primary bg-opacity-10">
+                    <i class="bi bi-currency-euro text-primary"></i>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                  <span class="badge bg-success me-2">
+                    <i class="bi bi-arrow-up"></i> {{ stats.mrrGrowth }}%
+                  </span>
+                  <span class="text-muted small">vs mois dernier</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clients actifs -->
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h6 class="card-subtitle text-muted">Clients actifs</h6>
+                    <h3 class="card-title fw-bold mb-0">{{ stats.activeCustomers | number }}</h3>
+                  </div>
+                  <div class="stat-icon bg-success bg-opacity-10">
+                    <i class="bi bi-people text-success"></i>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                  <span class="badge bg-success me-2">
+                    <i class="bi bi-arrow-up"></i> {{ stats.customerGrowth }}%
+                  </span>
+                  <span class="text-muted small">{{ stats.newCustomers | number }} nouveaux</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Taux de rétention -->
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h6 class="card-subtitle text-muted">Taux de rétention</h6>
+                    <h3 class="card-title fw-bold mb-0">{{ stats.retentionRate }}%</h3>
+                  </div>
+                  <div class="stat-icon bg-warning bg-opacity-10">
+                    <i class="bi bi-graph-up-arrow text-warning"></i>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                  <span class="badge" [class]="stats.retentionChange >= 0 ? 'bg-success' : 'bg-danger'">
+                    <i [class]="stats.retentionChange >= 0 ? 'bi bi-arrow-up' : 'bi bi-arrow-down'"></i>
+                    {{ Math.abs(stats.retentionChange) }}%
+                  </span>
+                  <span class="text-muted small ms-2">vs mois dernier</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ARPU -->
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h6 class="card-subtitle text-muted">ARPU</h6>
+                    <h3 class="card-title fw-bold mb-0">{{ formatCurrency(stats.arpu) }}</h3>
+                  </div>
+                  <div class="stat-icon bg-info bg-opacity-10">
+                    <i class="bi bi-cash-coin text-info"></i>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                  <span class="badge bg-success me-2">
+                    <i class="bi bi-arrow-up"></i> {{ stats.arpuGrowth }}%
+                  </span>
+                  <span class="text-muted small">par client/mois</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row mb-4">
+          <!-- Revenue Chart -->
+          <div class="col-xl-8 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <h5 class="card-title mb-0">Revenus mensuels</h5>
+                  <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-outline-secondary" 
+                            [class.active]="revenuePeriod === 'month'"
+                            (click)="setRevenuePeriod('month')">
+                      1M
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary"
+                            [class.active]="revenuePeriod === 'quarter'"
+                            (click)="setRevenuePeriod('quarter')">
+                      3M
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary"
+                            [class.active]="revenuePeriod === 'year'"
+                            (click)="setRevenuePeriod('year')">
+                      1A
+                    </button>
+                  </div>
+                </div>
+                <div class="chart-container" style="height: 300px;">
+                  <!-- Chart will be rendered here -->
+                  <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                    <i class="bi bi-bar-chart display-4 me-3"></i>
+                    <div>
+                      <p class="mb-0">Graphique des revenus</p>
+                      <p class="small mb-0">Intégration Chart.js/ngx-charts ici</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plan Distribution -->
+          <div class="col-xl-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <h5 class="card-title mb-4">Distribution des plans</h5>
+                <div class="plan-distribution">
+                  @for (plan of planDistribution; track plan.name) {
+                    <div class="plan-item mb-3">
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="fw-medium">{{ plan.name }}</span>
+                        <span>{{ plan.percentage }}%</span>
+                      </div>
+                      <div class="progress" style="height: 8px;">
+                        <div class="progress-bar" [style.width.%]="plan.percentage" 
+                             [style.background-color]="plan.color"></div>
+                      </div>
+                      <div class="d-flex justify-content-between mt-1">
+                        <span class="text-muted small">{{ plan.customers }} clients</span>
+                        <span class="text-muted small">{{ formatCurrency(plan.revenue) }}/mois</span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity & Quick Stats -->
+        <div class="row">
+          <!-- Recent Activity -->
+          <div class="col-xl-8 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <h5 class="card-title mb-0">Activité récente</h5>
+                  <a href="javascript:void(0)" class="text-primary small text-decoration-none">
+                    Voir tout <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+                <div class="activity-list">
+                  @for (activity of recentActivities; track activity.id) {
+                    <div class="activity-item d-flex align-items-center py-3 border-bottom">
+                      <div class="activity-icon me-3">
+                        <div class="rounded-circle bg-primary bg-opacity-10 p-2">
+                          <i [class]="activity.icon" class="text-primary"></i>
+                        </div>
+                      </div>
+                      <div class="flex-grow-1">
+                        <p class="mb-1">{{ activity.description }}</p>
+                        <p class="text-muted small mb-0">
+                          <i class="bi bi-clock me-1"></i>{{ activity.time }}
+                        </p>
+                      </div>
+                      @if (activity.amount) {
+                        <div class="text-end">
+                          <span class="fw-medium">{{ formatCurrency(activity.amount) }}</span>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="col-xl-4 mb-4">
+            <!-- Churn Rate -->
+            <div class="card border-0 shadow-sm mb-4">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">Taux de désabonnement</h6>
+                    <h3 class="card-title fw-bold mb-0">{{ stats.churnRate }}%</h3>
+                  </div>
+                  <div class="text-end">
+                    <div class="text-success small">
+                      <i class="bi bi-arrow-down"></i> 1.2%
+                    </div>
+                    <div class="text-muted small">vs mois dernier</div>
+                  </div>
+                </div>
+                <div class="progress mt-3" style="height: 6px;">
+                  <div class="progress-bar bg-danger" [style.width.%]="stats.churnRate"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LTV -->
+            <div class="card border-0 shadow-sm mb-4">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="card-subtitle text-muted mb-1">LTV (Client)</h6>
+                    <h3 class="card-title fw-bold mb-0">{{ formatCurrency(stats.ltv) }}</h3>
+                  </div>
+                  <div class="text-end">
+                    <div class="text-success small">
+                      <i class="bi bi-arrow-up"></i> 8.5%
+                    </div>
+                    <div class="text-muted small">vs mois dernier</div>
+                  </div>
+                </div>
+                <p class="text-muted small mb-0 mt-2">
+                  Valeur moyenne sur {{ stats.ltvMonths }} mois
+                </p>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h6 class="card-title mb-3">Actions rapides</h6>
+                <div class="d-grid gap-2">
+                  <button class="btn btn-outline-primary" (click)="createNewPlan()">
+                    <i class="bi bi-plus-circle me-2"></i>Créer un nouveau plan
+                  </button>
+                  <button class="btn btn-outline-success" (click)="sendNewsletter()">
+                    <i class="bi bi-envelope me-2"></i>Envoyer newsletter
+                  </button>
+                  <button class="btn btn-outline-info" (click)="generateReport()">
+                    <i class="bi bi-file-earmark-text me-2"></i>Générer rapport
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="dashboard-footer border-top py-3">
+        <div class="container-fluid">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <p class="mb-0 small text-muted">
+                &copy; {{ currentYear }} Planium. Tous droits réservés.
+                <a href="#" class="text-decoration-none ms-2">Mentions légales</a>
+              </p>
+            </div>
+            <div class="col-md-6 text-md-end">
+              <div class="d-flex gap-3 justify-content-md-end">
+                <span class="small text-muted">
+                  <i class="bi bi-circle-fill text-success me-1"></i>
+                  Système opérationnel
+                </span>
+                <span class="small text-muted">
+                  Dernière mise à jour : {{ lastUpdate | date:'HH:mm' }}
+                </span>
+                <a href="#" class="small text-decoration-none">Aide</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>

@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { map, catchError, delay } from 'rxjs/operators';
 import { Router } from '@angular/router';
-import { SignupStepOneRequest, SignupStepTwoRequest } from '../modeles/signup';
+import { SignupStepOneRequest, SignupStepTwoRequest } from '../../../shared/modeles/signup';
 
 @Injectable({
   providedIn: 'root'
