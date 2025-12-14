@@ -1,0 +1,339 @@
+<!-- faq.component.html -->
+<div class="faq-page">
+  <!-- En-tête -->
+  <section class="faq-header bg-primary text-white py-5">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 text-center">
+          <h1 class="display-4 fw-bold mb-4">
+            <i class="bi bi-question-circle me-3"></i>Questions fréquentes
+          </h1>
+          <p class="lead mb-4">
+            Trouvez rapidement des réponses à vos questions sur Planium
+          </p>
+          
+          <!-- Barre de recherche -->
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="input-group input-group-lg mb-4">
+                <span class="input-group-text bg-white border-end-0">
+                  <i class="bi bi-search text-primary"></i>
+                </span>
+                <input 
+                  type="text" 
+                  class="form-control border-start-0" 
+                  placeholder="Rechercher une question..."
+                  [(ngModel)]="searchQuery"
+                  (input)="filterFAQs()"
+                >
+                <button class="btn btn-light" type="button" (click)="clearSearch()">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button 
+                  class="btn btn-outline-light btn-sm" 
+                  [class.active]="activeCategory === 'all'"
+                  (click)="filterByCategory('all')"
+                >
+                  Toutes les catégories
+                </button>
+                @for (category of categories; track category.id) {
+                  <button 
+                    class="btn btn-outline-light btn-sm" 
+                    [class.active]="activeCategory === category.id"
+                    (click)="filterByCategory(category.id)"
+                  >
+                    {{ category.name }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section FAQ principale -->
+  <section class="py-5">
+    <div class="container py-5">
+      <!-- Résultats de recherche -->
+      @if (searchQuery) {
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+              <h4 class="mb-0">
+                Résultats pour "{{ searchQuery }}"
+                <span class="badge bg-primary ms-2">{{ filteredFAQs.length }}</span>
+              </h4>
+              <button class="btn btn-outline-secondary btn-sm" (click)="clearSearch()">
+                Effacer la recherche
+              </button>
+            </div>
+            <hr class="mt-2">
+          </div>
+        </div>
+      }
+
+      <!-- Catégories -->
+      @if (!searchQuery) {
+        <div class="row mb-5">
+          @for (category of categories; track category.id) {
+            <div class="col-md-6 col-lg-4 mb-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="category-icon rounded-circle bg-primary bg-opacity-10 p-3 me-3">
+                      <i [class]="category.icon" class="fs-4 text-primary"></i>
+                    </div>
+                    <h5 class="card-title mb-0">{{ category.name }}</h5>
+                  </div>
+                  <p class="card-text text-muted small">{{ category.description }}</p>
+                  <div class="mt-3">
+                    <span class="badge bg-light text-dark">{{ getCategoryCount(category.id) }} questions</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- FAQ Accordéon -->
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          @if (filteredFAQs.length > 0) {
+            <div class="accordion" id="faqAccordion">
+              @for (faq of filteredFAQs; track faq.id; let i = $index) {
+                <div class="accordion-item border-0 shadow-sm mb-3">
+                  <h2 class="accordion-header">
+                    <button 
+                      class="accordion-button collapsed" 
+                      type="button"
+                      [attr.data-bs-target]="'#faqCollapse' + i"
+                      data-bs-toggle="collapse"
+                      [attr.aria-expanded]="i === 0 ? 'true' : 'false'"
+                      [attr.aria-controls]="'faqCollapse' + i"
+                    >
+                      <div class="d-flex align-items-center w-100">
+                        <span class="badge bg-primary me-3">{{ faq.category }}</span>
+                        <span class="faq-question">{{ faq.question }}</span>
+                      </div>
+                    </button>
+                  </h2>
+                  <div 
+                    [id]="'faqCollapse' + i"
+                    class="accordion-collapse collapse"
+                    [attr.data-bs-parent]="'#faqAccordion'"
+                  >
+                    <div class="accordion-body">
+                      <div [innerHTML]="faq.answer"></div>
+                      
+                      <!-- Informations supplémentaires -->
+                      @if (faq.related) {
+                        <div class="mt-3">
+                          <p class="small text-muted mb-2">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Liens utiles :
+                          </p>
+                          <div class="d-flex flex-wrap gap-2">
+                            @for (link of faq.related; track link) {
+                              <a [href]="link.url" class="btn btn-outline-primary btn-sm">
+                                {{ link.label }}
+                              </a>
+                            }
+                          </div>
+                        </div>
+                      }
+                      
+                      <!-- Tags -->
+                      @if (faq.tags && faq.tags.length > 0) {
+                        <div class="mt-3 pt-3 border-top">
+                          <div class="d-flex flex-wrap gap-1">
+                            @for (tag of faq.tags; track tag) {
+                              <span class="badge bg-light text-dark">{{ tag }}</span>
+                            }
+                          </div>
+                        </div>
+                      }
+                      
+                      <!-- Utilité -->
+                      <div class="mt-4 pt-3 border-top">
+                        <p class="small text-muted mb-2">Cette réponse vous a-t-elle été utile ?</p>
+                        <div class="d-flex gap-2">
+                          <button 
+                            class="btn btn-sm btn-outline-success"
+                            (click)="markHelpful(faq.id)"
+                            [class.active]="faq.feedback === 'helpful'"
+                          >
+                            <i class="bi bi-hand-thumbs-up me-1"></i> Oui
+                          </button>
+                          <button 
+                            class="btn btn-sm btn-outline-danger"
+                            (click)="markUnhelpful(faq.id)"
+                            [class.active]="faq.feedback === 'unhelpful'"
+                          >
+                            <i class="bi bi-hand-thumbs-down me-1"></i> Non
+                          </button>
+                          <button 
+                            class="btn btn-sm btn-outline-secondary ms-auto"
+                            (click)="copyToClipboard(faq)"
+                          >
+                            <i class="bi bi-clipboard me-1"></i> Copier
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          } @else {
+            <!-- Aucun résultat -->
+            <div class="text-center py-5">
+              <div class="empty-state mb-4">
+                <i class="bi bi-question-octagon display-1 text-muted"></i>
+              </div>
+              <h4 class="mb-3">Aucune question trouvée</h4>
+              <p class="text-muted mb-4">
+                Aucune question ne correspond à votre recherche "{{ searchQuery }}". 
+                Essayez d'autres termes ou contactez notre support.
+              </p>
+              <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-primary" (click)="clearSearch()">
+                  <i class="bi bi-arrow-left me-2"></i>Voir toutes les questions
+                </button>
+                <a routerLink="/contact" class="btn btn-outline-primary">
+                  <i class="bi bi-headset me-2"></i>Contacter le support
+                </a>
+              </div>
+            </div>
+          }
+
+          <!-- Statistiques -->
+          @if (!searchQuery) {
+            <div class="row mt-5">
+              <div class="col-md-4 text-center mb-3">
+                <div class="stat-card p-4 rounded bg-light">
+                  <i class="bi bi-chat-square-text display-4 text-primary mb-3"></i>
+                  <h3 class="fw-bold">{{ faqs.length }}</h3>
+                  <p class="text-muted mb-0">Questions répertoriées</p>
+                </div>
+              </div>
+              <div class="col-md-4 text-center mb-3">
+                <div class="stat-card p-4 rounded bg-light">
+                  <i class="bi bi-hand-thumbs-up display-4 text-success mb-3"></i>
+                  <h3 class="fw-bold">{{ helpfulCount }}</h3>
+                  <p class="text-muted mb-0">Réponses utiles</p>
+                </div>
+              </div>
+              <div class="col-md-4 text-center mb-3">
+                <div class="stat-card p-4 rounded bg-light">
+                  <i class="bi bi-clock-history display-4 text-warning mb-3"></i>
+                  <h3 class="fw-bold">24h</h3>
+                  <p class="text-muted mb-0">Temps de réponse moyen</p>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions populaires -->
+  @if (!searchQuery) {
+    <section class="bg-light py-5">
+      <div class="container py-5">
+        <div class="row mb-5">
+          <div class="col-lg-8 mx-auto text-center">
+            <h2 class="display-6 fw-bold mb-3">Questions les plus populaires</h2>
+            <p class="text-muted">Les questions les plus fréquemment posées par nos utilisateurs</p>
+          </div>
+        </div>
+        
+        <div class="row g-4">
+          @for (faq of popularFAQs; track faq.id) {
+            <div class="col-md-6 col-lg-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                  <div class="d-flex align-items-start mb-3">
+                    <span class="badge bg-primary me-2">{{ faq.category }}</span>
+                    <span class="badge bg-success ms-auto">
+                      <i class="bi bi-fire me-1"></i>{{ faq.views }} vues
+                    </span>
+                  </div>
+                  <h5 class="card-title mb-3">{{ faq.question }}</h5>
+                  <p class="card-text text-muted small">{{ faq.shortAnswer }}</p>
+                  <div class="mt-3">
+                    <a 
+                      href="javascript:void(0)" 
+                      class="text-primary text-decoration-none"
+                      (click)="scrollToFaq(faq.id)"
+                    >
+                      Lire la réponse complète <i class="bi bi-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- Section contact -->
+  <section class="py-5">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <div class="contact-card bg-primary text-white rounded-3 p-5">
+            <h2 class="fw-bold mb-3">Vous ne trouvez pas votre réponse ?</h2>
+            <p class="mb-4 opacity-75">
+              Notre équipe de support est disponible 24h/24 et 7j/7 pour vous aider.
+            </p>
+            <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+              <a routerLink="/contact" class="btn btn-light btn-lg">
+                <i class="bi bi-headset me-2"></i>Contacter le support
+              </a>
+              <a href="mailto:support@planium.com" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-envelope me-2"></i>support@planium.com
+              </a>
+            </div>
+            <div class="row mt-5 pt-4 border-top border-white border-opacity-25">
+              <div class="col-md-4">
+                <div class="d-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-clock-history fs-1 me-3"></i>
+                  <div class="text-start">
+                    <p class="mb-0 fw-medium">24h/24</p>
+                    <p class="small opacity-75 mb-0">Support disponible</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="d-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-chat-left-text fs-1 me-3"></i>
+                  <div class="text-start">
+                    <p class="mb-0 fw-medium">Chat en direct</p>
+                    <p class="small opacity-75 mb-0">Réponse instantanée</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="d-flex align-items-center justify-content-center mb-3">
+                  <i class="bi bi-telephone fs-1 me-3"></i>
+                  <div class="text-start">
+                    <p class="mb-0 fw-medium">+33 1 23 45 67 89</p>
+                    <p class="small opacity-75 mb-0">Support téléphonique</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

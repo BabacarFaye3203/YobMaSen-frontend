@@ -1,0 +1,614 @@
+<!-- contact.component.html -->
+<div class="contact-page">
+  <!-- Hero Section -->
+  <section class="contact-hero py-5">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+          <h1 class="display-3 fw-bold mb-4">
+            Nous sommes là pour <span class="text-primary">vous aider</span>
+          </h1>
+          <p class="lead mb-4">
+            Notre équipe de support est disponible 24h/24 et 7j/7 pour répondre 
+            à vos questions et vous accompagner dans la réussite de votre entreprise.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#contact-form" class="btn btn-primary btn-lg px-4 py-3">
+              <i class="bi bi-envelope me-2"></i>Nous contacter
+            </a>
+            <a href="tel:+33123456789" class="btn btn-outline-primary btn-lg px-4 py-3">
+              <i class="bi bi-telephone me-2"></i>Appeler maintenant
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="contact-illustration position-relative">
+            <div class="illustration-card card border-0 shadow-lg rounded-3 overflow-hidden">
+              <div class="card-body p-4">
+                <div class="support-stats">
+                  <div class="stat-item text-center p-3">
+                    <i class="bi bi-clock-history display-4 text-primary mb-3"></i>
+                    <h4 class="fw-bold mb-2">24/7</h4>
+                    <p class="text-muted mb-0">Support disponible</p>
+                  </div>
+                  <div class="stat-item text-center p-3">
+                    <i class="bi bi-chat-left-text display-4 text-success mb-3"></i>
+                    <h4 class="fw-bold mb-2">&lt; 1h</h4>
+                    <p class="text-muted mb-0">Temps de réponse moyen</p>
+                  </div>
+                </div>
+                <div class="mt-4 text-center">
+                  <p class="text-muted">
+                    <i class="bi bi-star-fill text-warning me-1"></i>
+                    <i class="bi bi-star-fill text-warning me-1"></i>
+                    <i class="bi bi-star-fill text-warning me-1"></i>
+                    <i class="bi bi-star-fill text-warning me-1"></i>
+                    <i class="bi bi-star-fill text-warning me-1"></i>
+                    <span class="ms-2">4.9/5 - Satisfaction client</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Éléments décoratifs -->
+            <div class="floating-element element-1">
+              <i class="bi bi-headset text-primary"></i>
+            </div>
+            <div class="floating-element element-2">
+              <i class="bi bi-lightning-charge text-warning"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Canaux de contact -->
+  <section class="py-5 bg-light">
+    <div class="container py-5">
+      <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+          <h2 class="display-5 fw-bold mb-3">Multiples façons de nous contacter</h2>
+          <p class="lead">Choisissez le canal qui vous convient le mieux</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Chat en direct -->
+        <div class="col-md-6 col-lg-3">
+          <div class="channel-card card border-0 shadow-sm h-100" (click)="openLiveChat()">
+            <div class="card-body p-4 text-center">
+              <div class="channel-icon rounded-circle bg-primary bg-opacity-10 p-3 mb-4 mx-auto">
+                <i class="bi bi-chat-dots display-4 text-primary"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Chat en direct</h4>
+              <p class="text-muted mb-3">
+                Discussion instantanée avec notre équipe de support
+              </p>
+              <div class="status-indicator d-flex align-items-center justify-content-center">
+                <span class="status-dot bg-success"></span>
+                <span class="ms-2 small">En ligne maintenant</span>
+              </div>
+              <button class="btn btn-primary w-100 mt-3">
+                <i class="bi bi-chat-left me-2"></i>Démarrer le chat
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6 col-lg-3">
+          <div class="channel-card card border-0 shadow-sm h-100">
+            <div class="card-body p-4 text-center">
+              <div class="channel-icon rounded-circle bg-primary bg-opacity-10 p-3 mb-4 mx-auto">
+                <i class="bi bi-envelope display-4 text-primary"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Email</h4>
+              <p class="text-muted mb-3">
+                Réponse garantie dans les 24 heures
+              </p>
+              <div class="contact-email mb-3">
+                <a href="mailto:support@planium.com" class="text-primary fw-medium">
+                  support@planium.com
+                </a>
+              </div>
+              <button class="btn btn-outline-primary w-100" (click)="composeEmail()">
+                <i class="bi bi-pencil me-2"></i>Écrire un email
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="col-md-6 col-lg-3">
+          <div class="channel-card card border-0 shadow-sm h-100">
+            <div class="card-body p-4 text-center">
+              <div class="channel-icon rounded-circle bg-primary bg-opacity-10 p-3 mb-4 mx-auto">
+                <i class="bi bi-telephone display-4 text-primary"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Téléphone</h4>
+              <p class="text-muted mb-3">
+                Support téléphonique du lundi au vendredi
+              </p>
+              <div class="contact-phone mb-3">
+                <a href="tel:+33123456789" class="text-primary fw-medium">
+                  +33 1 23 45 67 89
+                </a>
+                <p class="small text-muted mt-1">9h-18h (CET)</p>
+              </div>
+              <button class="btn btn-outline-primary w-100" (click)="callSupport()">
+                <i class="bi bi-telephone-outbound me-2"></i>Appeler
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centre d'aide -->
+        <div class="col-md-6 col-lg-3">
+          <div class="channel-card card border-0 shadow-sm h-100">
+            <div class="card-body p-4 text-center">
+              <div class="channel-icon rounded-circle bg-primary bg-opacity-10 p-3 mb-4 mx-auto">
+                <i class="bi bi-question-circle display-4 text-primary"></i>
+              </div>
+              <h4 class="fw-bold mb-3">Centre d'aide</h4>
+              <p class="text-muted mb-3">
+                Trouvez des réponses rapides dans notre base de connaissances
+              </p>
+              <div class="mt-3">
+                <span class="badge bg-light text-dark">500+ articles</span>
+              </div>
+              <button class="btn btn-outline-primary w-100 mt-3" routerLink="/faq">
+                <i class="bi bi-search me-2"></i>Visiter le centre d'aide
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulaire de contact -->
+  <section id="contact-form" class="py-5">
+    <div class="container py-5">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+              <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Envoyez-nous un message</h2>
+                <p class="text-muted">Remplissez le formulaire ci-dessous et nous vous répondrons rapidement</p>
+              </div>
+
+              <!-- Form Status -->
+              @if (formStatus === 'success') {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                  <i class="bi bi-check-circle-fill me-2"></i>
+                  Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.
+                  <button type="button" class="btn-close" (click)="formStatus = ''"></button>
+                </div>
+              }
+
+              @if (formStatus === 'error') {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                  <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                  Une erreur est survenue lors de l'envoi du message. Veuillez réessayer ou nous contacter par un autre moyen.
+                  <button type="button" class="btn-close" (click)="formStatus = ''"></button>
+                </div>
+              }
+
+              <!-- Contact Form -->
+              <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+                <div class="row">
+                  <!-- Informations personnelles -->
+                  <div class="col-md-6">
+                    <div class="mb-4">
+                      <label for="firstname" class="form-label fw-medium">Prénom *</label>
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        id="firstname"
+                        formControlName="firstname"
+                        placeholder="Votre prénom"
+                        [class.is-invalid]="submitted && f['firstname'].errors"
+                      >
+                      @if (submitted && f['firstname'].errors) {
+                        <div class="invalid-feedback">
+                          @if (f['firstname'].errors['required']) {
+                            <div>Le prénom est requis</div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="mb-4">
+                      <label for="lastname" class="form-label fw-medium">Nom *</label>
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        id="lastname"
+                        formControlName="lastname"
+                        placeholder="Votre nom"
+                        [class.is-invalid]="submitted && f['lastname'].errors"
+                      >
+                      @if (submitted && f['lastname'].errors) {
+                        <div class="invalid-feedback">
+                          @if (f['lastname'].errors['required']) {
+                            <div>Le nom est requis</div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-4">
+                      <label for="email" class="form-label fw-medium">Email *</label>
+                      <input 
+                        type="email" 
+                        class="form-control" 
+                        id="email"
+                        formControlName="email"
+                        placeholder="votre@email.com"
+                        [class.is-invalid]="submitted && f['email'].errors"
+                      >
+                      @if (submitted && f['email'].errors) {
+                        <div class="invalid-feedback">
+                          @if (f['email'].errors['required']) {
+                            <div>L'email est requis</div>
+                          }
+                          @if (f['email'].errors['email']) {
+                            <div>Veuillez entrer un email valide</div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="mb-4">
+                      <label for="phone" class="form-label fw-medium">Téléphone (optionnel)</label>
+                      <input 
+                        type="tel" 
+                        class="form-control" 
+                        id="phone"
+                        formControlName="phone"
+                        placeholder="+33 1 23 45 67 89"
+                        [class.is-invalid]="submitted && f['phone'].errors"
+                      >
+                      @if (submitted && f['phone'].errors) {
+                        <div class="invalid-feedback">
+                          @if (f['phone'].errors['pattern']) {
+                            <div>Veuillez entrer un numéro valide</div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label for="company" class="form-label fw-medium">Entreprise (optionnel)</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="company"
+                    formControlName="company"
+                    placeholder="Nom de votre entreprise"
+                  >
+                </div>
+
+                <div class="mb-4">
+                  <label for="subject" class="form-label fw-medium">Sujet *</label>
+                  <select 
+                    class="form-select" 
+                    id="subject"
+                    formControlName="subject"
+                    [class.is-invalid]="submitted && f['subject'].errors"
+                  >
+                    <option value="">Sélectionnez un sujet</option>
+                    <option value="support">Support technique</option>
+                    <option value="sales">Demande commerciale</option>
+                    <option value="billing">Facturation & Paiements</option>
+                    <option value="partnership">Partenariat</option>
+                    <option value="other">Autre</option>
+                  </select>
+                  @if (submitted && f['subject'].errors) {
+                    <div class="invalid-feedback">
+                      @if (f['subject'].errors['required']) {
+                        <div>Veuillez sélectionner un sujet</div>
+                      }
+                    </div>
+                  }
+                </div>
+
+                <div class="mb-4">
+                  <label for="message" class="form-label fw-medium">Message *</label>
+                  <textarea 
+                    class="form-control" 
+                    id="message"
+                    formControlName="message"
+                    rows="5"
+                    placeholder="Décrivez votre demande en détails..."
+                    [class.is-invalid]="submitted && f['message'].errors"
+                  ></textarea>
+                  @if (submitted && f['message'].errors) {
+                    <div class="invalid-feedback">
+                      @if (f['message'].errors['required']) {
+                        <div>Le message est requis</div>
+                      }
+                      @if (f['message'].errors['minlength']) {
+                        <div>Le message doit contenir au moins 20 caractères</div>
+                      }
+                    </div>
+                  }
+                  <div class="form-text">
+                    <small>{{ f['message'].value?.length || 0 }}/1000 caractères</small>
+                  </div>
+                </div>
+
+                <!-- Priorité -->
+                <div class="mb-4">
+                  <label class="form-label fw-medium">Priorité</label>
+                  <div class="priority-selector">
+                    @for (priority of priorities; track priority.value) {
+                      <div class="priority-option">
+                        <input 
+                          type="radio" 
+                          [id]="'priority-' + priority.value"
+                          name="priority"
+                          [value]="priority.value"
+                          formControlName="priority"
+                          class="priority-input"
+                        >
+                        <label 
+                          [for]="'priority-' + priority.value"
+                          class="priority-label"
+                          [class.selected]="f['priority'].value === priority.value"
+                        >
+                          <i [class]="priority.icon + ' me-2'"></i>
+                          {{ priority.label }}
+                        </label>
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- Pièces jointes -->
+                <div class="mb-4">
+                  <label class="form-label fw-medium">Pièces jointes (optionnel)</label>
+                  <div class="file-upload">
+                    <input 
+                      type="file" 
+                      class="file-input" 
+                      id="attachments"
+                      multiple
+                      (change)="onFileSelected($event)"
+                      #fileInput
+                    >
+                    <label for="attachments" class="file-label">
+                      <i class="bi bi-paperclip me-2"></i>
+                      Choisir des fichiers
+                    </label>
+                  </div>
+                  @if (selectedFiles.length > 0) {
+                    <div class="file-list mt-3">
+                      <p class="small text-muted mb-2">Fichiers sélectionnés :</p>
+                      @for (file of selectedFiles; track file.name) {
+                        <div class="file-item d-flex justify-content-between align-items-center mb-2">
+                          <div>
+                            <i class="bi bi-file-earmark me-2"></i>
+                            <span class="small">{{ file.name }}</span>
+                            <span class="small text-muted ms-2">({{ formatFileSize(file.size) }})</span>
+                          </div>
+                          <button 
+                            type="button" 
+                            class="btn btn-sm btn-outline-danger"
+                            (click)="removeFile(file)"
+                          >
+                            <i class="bi bi-x"></i>
+                          </button>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+
+                <!-- Préférences de contact -->
+                <div class="mb-4">
+                  <div class="form-check mb-2">
+                    <input 
+                      class="form-check-input" 
+                      type="checkbox" 
+                      id="newsletter"
+                      formControlName="newsletter"
+                    >
+                    <label class="form-check-label" for="newsletter">
+                      Je souhaite recevoir les newsletters et offres spéciales de Planium
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input 
+                      class="form-check-input" 
+                      type="checkbox" 
+                      id="contactCopy"
+                      formControlName="contactCopy"
+                    >
+                    <label class="form-check-label" for="contactCopy">
+                      Envoyer une copie de ce message à mon email
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid">
+                  <button 
+                    type="submit" 
+                    class="btn btn-primary btn-lg py-3"
+                    [disabled]="loading"
+                  >
+                    @if (!loading) {
+                      <span>
+                        <i class="bi bi-send me-2"></i>
+                        Envoyer le message
+                      </span>
+                    }
+                    @if (loading) {
+                      <span>
+                        <span class="spinner-border spinner-border-sm me-2"></span>
+                        Envoi en cours...
+                      </span>
+                    }
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Informations de contact supplémentaires -->
+  <section class="py-5 bg-light">
+    <div class="container py-5">
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="row g-4">
+            <!-- Adresse -->
+            <div class="col-md-4">
+              <div class="contact-info-card text-center p-4">
+                <div class="info-icon mb-3">
+                  <i class="bi bi-geo-alt display-4 text-primary"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Adresse</h4>
+                <address class="text-muted">
+                  Planium SAS<br>
+                  123 Avenue des Champs-Élysées<br>
+                  75008 Paris, France
+                </address>
+                <button class="btn btn-outline-primary mt-3" (click)="openGoogleMaps()">
+                  <i class="bi bi-map me-2"></i>Voir sur la carte
+                </button>
+              </div>
+            </div>
+
+            <!-- Heures d'ouverture -->
+            <div class="col-md-4">
+              <div class="contact-info-card text-center p-4">
+                <div class="info-icon mb-3">
+                  <i class="bi bi-clock display-4 text-primary"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Heures d'ouverture</h4>
+                <div class="opening-hours">
+                  <div class="d-flex justify-content-between mb-2">
+                    <span>Lundi - Vendredi</span>
+                    <span class="fw-medium">9h - 18h</span>
+                  </div>
+                  <div class="d-flex justify-content-between mb-2">
+                    <span>Samedi</span>
+                    <span class="fw-medium">10h - 16h</span>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <span>Dimanche</span>
+                    <span class="fw-medium text-muted">Fermé</span>
+                  </div>
+                </div>
+                <p class="small text-muted mt-3">
+                  * Support 24/7 disponible via chat et email
+                </p>
+              </div>
+            </div>
+
+            <!-- Réseaux sociaux -->
+            <div class="col-md-4">
+              <div class="contact-info-card text-center p-4">
+                <div class="info-icon mb-3">
+                  <i class="bi bi-share display-4 text-primary"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Suivez-nous</h4>
+                <p class="text-muted mb-4">
+                  Restez connecté avec les dernières actualités et astuces
+                </p>
+                <div class="social-links d-flex justify-content-center gap-3">
+                  <a href="#" class="social-link" (click)="shareOnSocial('twitter')">
+                    <i class="bi bi-twitter"></i>
+                  </a>
+                  <a href="#" class="social-link" (click)="shareOnSocial('linkedin')">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                  <a href="#" class="social-link" (click)="shareOnSocial('facebook')">
+                    <i class="bi bi-facebook"></i>
+                  </a>
+                  <a href="#" class="social-link" (click)="shareOnSocial('instagram')">
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                </div>
+                <p class="small text-muted mt-4">
+                  <i class="bi bi-rss me-1"></i>
+                  <a href="#" class="text-decoration-none">Lire notre blog</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-5 bg-primary text-white">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <h2 class="display-5 fw-bold mb-4">Besoin d'une réponse immédiate ?</h2>
+          <p class="lead mb-4">
+            Notre chat en direct est disponible 24h/24. Connectez-vous avec un agent dès maintenant.
+          </p>
+          <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+            <button class="btn btn-light btn-lg px-5 py-3" (click)="openLiveChat()">
+              <i class="bi bi-chat-left-text me-2"></i>
+              Démarrer le chat
+            </button>
+            <a href="tel:+33123456789" class="btn btn-outline-light btn-lg px-5 py-3">
+              <i class="bi bi-telephone-outbound me-2"></i>
+              Appeler le support
+            </a>
+          </div>
+          <div class="row mt-5 pt-4 border-top border-white border-opacity-25">
+            <div class="col-md-4">
+              <div class="d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-check-circle fs-1 me-3"></i>
+                <div class="text-start">
+                  <p class="mb-0 fw-medium">Réponse garantie</p>
+                  <p class="small opacity-75 mb-0">Sous 1 heure</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-person-check fs-1 me-3"></i>
+                <div class="text-start">
+                  <p class="mb-0 fw-medium">Experts certifiés</p>
+                  <p class="small opacity-75 mb-0">Support qualifié</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-shield-check fs-1 me-3"></i>
+                <div class="text-start">
+                  <p class="mb-0 fw-medium">Confidentialité</p>
+                  <p class="small opacity-75 mb-0">Données sécurisées</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

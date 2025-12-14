@@ -1,0 +1,541 @@
+<!-- register.component.html -->
+<div class="register-page min-vh-100 d-flex align-items-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <!-- En-tête -->
+        <div class="text-center mb-5">
+          <a routerLink="/" class="text-decoration-none">
+            <h1 class="fw-bold text-primary"><i class="bi bi-diagram-3 me-2"></i>Planium</h1>
+          </a>
+          <p class="text-muted">Créez votre compte pour gérer vos abonnements</p>
+        </div>
+
+        <!-- Indicateur de progression -->
+        <div class="row mb-5">
+          <div class="col-12">
+            <div class="progress-steps">
+              <div class="steps-container">
+                <div class="step" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
+                  <div class="step-circle">1</div>
+                  <div class="step-label">Informations personnelles</div>
+                </div>
+                <div class="step-line" [class.completed]="currentStep > 1"></div>
+                <div class="step" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
+                  <div class="step-circle">2</div>
+                  <div class="step-label">Confirmation</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Étape 1 : Informations personnelles -->
+        @if (currentStep === 1) {
+          <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+              <div class="row">
+                <div class="col-lg-6 mb-4">
+                  <h3 class="fw-bold mb-4">Informations personnelles</h3>
+                  <p class="text-muted mb-4">Remplissez vos informations pour créer votre compte.</p>
+                  
+                  <form [formGroup]="stepOneForm" (ngSubmit)="onStepOneSubmit()" novalidate>
+                    <!-- Prénom et Nom -->
+                    <div class="row mb-3">
+                      <div class="col-md-6">
+                        <label for="firstname" class="form-label fw-medium">Prénom *</label>
+                        <input 
+                          type="text" 
+                          class="form-control" 
+                          id="firstname"
+                          formControlName="firstname"
+                          placeholder="Votre prénom"
+                          [class.is-invalid]="stepOneSubmitted && f1['firstname'].errors"
+                        >
+                        @if (stepOneSubmitted && f1['firstname'].errors) {
+                          <div class="invalid-feedback d-block">
+                            @if (f1['firstname'].errors['required']) {
+                              <div>Le prénom est requis</div>
+                            }
+                          </div>
+                        }
+                      </div>
+                      <div class="col-md-6">
+                        <label for="lastname" class="form-label fw-medium">Nom *</label>
+                        <input 
+                          type="text" 
+                          class="form-control" 
+                          id="lastname"
+                          formControlName="lastname"
+                          placeholder="Votre nom"
+                          [class.is-invalid]="stepOneSubmitted && f1['lastname'].errors"
+                        >
+                        @if (stepOneSubmitted && f1['lastname'].errors) {
+                          <div class="invalid-feedback d-block">
+                            @if (f1['lastname'].errors['required']) {
+                              <div>Le nom est requis</div>
+                            }
+                          </div>
+                        }
+                      </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                      <label for="email" class="form-label fw-medium">Email *</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-light">
+                          <i class="bi bi-envelope text-muted"></i>
+                        </span>
+                        <input 
+                          type="email" 
+                          class="form-control" 
+                          id="email"
+                          formControlName="email"
+                          placeholder="votre@email.com"
+                          [class.is-invalid]="stepOneSubmitted && f1['email'].errors"
+                        >
+                      </div>
+                      @if (stepOneSubmitted && f1['email'].errors) {
+                        <div class="invalid-feedback d-block">
+                          @if (f1['email'].errors['required']) {
+                            <div>L'email est requis</div>
+                          }
+                          @if (f1['email'].errors['email']) {
+                            <div>Veuillez entrer un email valide</div>
+                          }
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Mot de passe -->
+                    <div class="mb-3">
+                      <label for="password" class="form-label fw-medium">Mot de passe *</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-light">
+                          <i class="bi bi-lock text-muted"></i>
+                        </span>
+                        <input 
+                          [type]="showPassword ? 'text' : 'password'" 
+                          class="form-control" 
+                          id="password"
+                          formControlName="password"
+                          placeholder="Votre mot de passe"
+                          [class.is-invalid]="stepOneSubmitted && f1['password'].errors"
+                        >
+                        <button 
+                          class="btn btn-outline-secondary" 
+                          type="button"
+                          (click)="togglePasswordVisibility()"
+                        >
+                          <i [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+                        </button>
+                      </div>
+                      @if (stepOneSubmitted && f1['password'].errors) {
+                        <div class="invalid-feedback d-block">
+                          @if (f1['password'].errors['required']) {
+                            <div>Le mot de passe est requis</div>
+                          }
+                          @if (f1['password'].errors['minlength']) {
+                            <div>Le mot de passe doit contenir au moins 8 caractères</div>
+                          }
+                          @if (f1['password'].errors['pattern']) {
+                            <div>Le mot de passe doit contenir au moins une majuscule, une minuscule et un chiffre</div>
+                          }
+                        </div>
+                      }
+                      <div class="form-text">
+                        <small>Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre.</small>
+                      </div>
+                    </div>
+
+                    <!-- Téléphone -->
+                    <div class="mb-3">
+                      <label for="phoneNumber" class="form-label fw-medium">Numéro de téléphone *</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-light">
+                          <i class="bi bi-telephone text-muted"></i>
+                        </span>
+                        <input 
+                          type="tel" 
+                          class="form-control" 
+                          id="phoneNumber"
+                          formControlName="phoneNumber"
+                          placeholder="+33 1 23 45 67 89"
+                          [class.is-invalid]="stepOneSubmitted && f1['phoneNumber'].errors"
+                        >
+                      </div>
+                      @if (stepOneSubmitted && f1['phoneNumber'].errors) {
+                        <div class="invalid-feedback d-block">
+                          @if (f1['phoneNumber'].errors['required']) {
+                            <div>Le numéro de téléphone est requis</div>
+                          }
+                          @if (f1['phoneNumber'].errors['pattern']) {
+                            <div>Veuillez entrer un numéro de téléphone valide</div>
+                          }
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Comment avez-vous découvert Planium ? -->
+                    <div class="mb-3">
+                      <label for="discoveryMethod" class="form-label fw-medium">Comment avez-vous découvert Planium ? *</label>
+                      <select 
+                        class="form-select" 
+                        id="discoveryMethod"
+                        formControlName="discoveryMethod"
+                        [class.is-invalid]="stepOneSubmitted && f1['discoveryMethod'].errors"
+                      >
+                        <option value="">Sélectionnez une option</option>
+                        <option value="GOOGLE_SEARCH">Recherche Google</option>
+                        <option value="SOCIAL_MEDIA">Réseaux sociaux</option>
+                        <option value="RECOMMENDATION">Recommandation</option>
+                        <option value="BLOG_ARTICLE">Article de blog</option>
+                        <option value="OTHER">Autre</option>
+                      </select>
+                      @if (stepOneSubmitted && f1['discoveryMethod'].errors) {
+                        <div class="invalid-feedback d-block">
+                          @if (f1['discoveryMethod'].errors['required']) {
+                            <div>Ce champ est requis</div>
+                          }
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Nom de famille et ICE -->
+                    <div class="row mb-4">
+                      <div class="col-md-6">
+                        <label for="familyName" class="form-label fw-medium">Nom de famille (optionnel)</label>
+                        <input 
+                          type="text" 
+                          class="form-control" 
+                          id="familyName"
+                          formControlName="familyName"
+                          placeholder="Nom de famille"
+                        >
+                      </div>
+                      <div class="col-md-6">
+                        <label for="ice" class="form-label fw-medium">ICE (In Case of Emergency)</label>
+                        <input 
+                          type="text" 
+                          class="form-control" 
+                          id="ice"
+                          formControlName="ice"
+                          placeholder="Contact d'urgence"
+                        >
+                      </div>
+                    </div>
+
+                    <!-- Adresse -->
+                    <div class="card border mb-4">
+                      <div class="card-header bg-light">
+                        <h6 class="mb-0">Adresse</h6>
+                      </div>
+                      <div class="card-body">
+                        <div class="row mb-3">
+                          <div class="col-md-8">
+                            <label for="street" class="form-label fw-medium">Rue *</label>
+                            <input 
+                              type="text" 
+                              class="form-control" 
+                              id="street"
+                              formControlName="street"
+                              placeholder="Numéro et nom de rue"
+                              [class.is-invalid]="stepOneSubmitted && f1['street'].errors"
+                            >
+                            @if (stepOneSubmitted && f1['street'].errors) {
+                              <div class="invalid-feedback d-block">
+                                @if (f1['street'].errors['required']) {
+                                  <div>La rue est requise</div>
+                                }
+                              </div>
+                            }
+                          </div>
+                          <div class="col-md-4">
+                            <label for="postalCode" class="form-label fw-medium">Code postal *</label>
+                            <input 
+                              type="text" 
+                              class="form-control" 
+                              id="postalCode"
+                              formControlName="postalCode"
+                              placeholder="75000"
+                              [class.is-invalid]="stepOneSubmitted && f1['postalCode'].errors"
+                            >
+                            @if (stepOneSubmitted && f1['postalCode'].errors) {
+                              <div class="invalid-feedback d-block">
+                                @if (f1['postalCode'].errors['required']) {
+                                  <div>Le code postal est requis</div>
+                                }
+                                @if (f1['postalCode'].errors['pattern']) {
+                                  <div>Code postal invalide</div>
+                                }
+                              </div>
+                            }
+                          </div>
+                        </div>
+
+                        <div class="row">
+                          <div class="col-md-6">
+                            <label for="city" class="form-label fw-medium">Ville *</label>
+                            <input 
+                              type="text" 
+                              class="form-control" 
+                              id="city"
+                              formControlName="city"
+                              placeholder="Ville"
+                              [class.is-invalid]="stepOneSubmitted && f1['city'].errors"
+                            >
+                            @if (stepOneSubmitted && f1['city'].errors) {
+                              <div class="invalid-feedback d-block">
+                                @if (f1['city'].errors['required']) {
+                                  <div>La ville est requise</div>
+                                }
+                              </div>
+                            }
+                          </div>
+                          <div class="col-md-6">
+                            <label for="country" class="form-label fw-medium">Pays *</label>
+                            <select 
+                              class="form-select" 
+                              id="country"
+                              formControlName="country"
+                              [class.is-invalid]="stepOneSubmitted && f1['country'].errors"
+                            >
+                              <option value="">Sélectionnez un pays</option>
+                              <option value="FR">France</option>
+                              <option value="BE">Belgique</option>
+                              <option value="CH">Suisse</option>
+                              <option value="CA">Canada</option>
+                              <option value="OTHER">Autre</option>
+                            </select>
+                            @if (stepOneSubmitted && f1['country'].errors) {
+                              <div class="invalid-feedback d-block">
+                                @if (f1['country'].errors['required']) {
+                                  <div>Le pays est requis</div>
+                                }
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Conditions générales -->
+                    <div class="mb-4">
+                      <div class="form-check">
+                        <input 
+                          class="form-check-input" 
+                          type="checkbox" 
+                          id="terms"
+                          formControlName="terms"
+                          [class.is-invalid]="stepOneSubmitted && f1['terms'].errors"
+                        >
+                        <label class="form-check-label" for="terms">
+                          J'accepte les <a href="#" class="text-primary">conditions générales d'utilisation</a> et la <a href="#" class="text-primary">politique de confidentialité</a> *
+                        </label>
+                        @if (stepOneSubmitted && f1['terms'].errors) {
+                          <div class="invalid-feedback d-block">
+                            Vous devez accepter les conditions générales
+                          </div>
+                        }
+                      </div>
+                    </div>
+
+                    <!-- Message d'erreur -->
+                    @if (errorMessage) {
+                      <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        {{ errorMessage }}
+                        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+                      </div>
+                    }
+
+                    <!-- Boutons -->
+                    <div class="d-flex justify-content-between">
+                      <a routerLink="/login" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Retour à la connexion
+                      </a>
+                      <button 
+                        type="submit" 
+                        class="btn btn-primary px-4"
+                        [disabled]="loading"
+                      >
+                        @if (!loading) {
+                          <span>Continuer <i class="bi bi-arrow-right ms-2"></i></span>
+                        }
+                        @if (loading) {
+                          <span>
+                            <span class="spinner-border spinner-border-sm me-2"></span>
+                            Traitement...
+                          </span>
+                        }
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Colonne de droite - Informations -->
+                <div class="col-lg-6">
+                  <div class="bg-light p-4 rounded h-100">
+                    <h5 class="fw-bold mb-4">Pourquoi créer un compte ?</h5>
+                    
+                    <div class="d-flex align-items-start mb-3">
+                      <div class="feature-icon rounded-circle bg-primary bg-opacity-10 p-2 me-3">
+                        <i class="bi bi-graph-up text-primary"></i>
+                      </div>
+                      <div>
+                        <h6 class="fw-medium">Analytics détaillés</h6>
+                        <p class="text-muted small">Suivez vos métriques clés en temps réel avec des tableaux de bord personnalisables.</p>
+                      </div>
+                    </div>
+
+                    <div class="d-flex align-items-start mb-3">
+                      <div class="feature-icon rounded-circle bg-primary bg-opacity-10 p-2 me-3">
+                        <i class="bi bi-credit-card text-primary"></i>
+                      </div>
+                      <div>
+                        <h6 class="fw-medium">Facturation automatisée</h6>
+                        <p class="text-muted small">Configurez des plans d'abonnement flexibles avec facturation récurrente automatique.</p>
+                      </div>
+                    </div>
+
+                    <div class="d-flex align-items-start mb-3">
+                      <div class="feature-icon rounded-circle bg-primary bg-opacity-10 p-2 me-3">
+                        <i class="bi bi-people text-primary"></i>
+                      </div>
+                      <div>
+                        <h6 class="fw-medium">Gestion clients</h6>
+                        <p class="text-muted small">Portail client intuitif pour que vos abonnés gèrent leurs informations facilement.</p>
+                      </div>
+                    </div>
+
+                    <div class="d-flex align-items-start mb-3">
+                      <div class="feature-icon rounded-circle bg-primary bg-opacity-10 p-2 me-3">
+                        <i class="bi bi-shield-check text-primary"></i>
+                      </div>
+                      <div>
+                        <h6 class="fw-medium">Sécurité maximale</h6>
+                        <p class="text-muted small">Données chiffrées et protocoles de sécurité avancés pour protéger vos informations.</p>
+                      </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top">
+                      <p class="small text-muted mb-2">
+                        <i class="bi bi-check-circle text-success me-1"></i>
+                        Essai gratuit de 14 jours
+                      </p>
+                      <p class="small text-muted mb-2">
+                        <i class="bi bi-check-circle text-success me-1"></i>
+                        Aucune carte de crédit requise
+                      </p>
+                      <p class="small text-muted">
+                        <i class="bi bi-check-circle text-success me-1"></i>
+                        Support dédié 24/7
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Étape 2 : Confirmation -->
+        @if (currentStep === 2) {
+          <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+              <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                  <!-- Animation de succès -->
+                  <div class="success-animation mb-4">
+                    <div class="checkmark-circle">
+                      <div class="checkmark"></div>
+                    </div>
+                  </div>
+
+                  <h3 class="fw-bold mb-3">Inscription presque terminée !</h3>
+                  <p class="text-muted mb-4">
+                    Nous avons envoyé un email de confirmation à <strong>{{ userEmail }}</strong>.
+                    Veuillez vérifier votre boîte de réception et cliquer sur le lien pour activer votre compte.
+                  </p>
+
+                  <!-- Informations de confirmation -->
+                  <div class="card border mb-4">
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6 mb-3">
+                          <p class="text-muted mb-1">Nom complet</p>
+                          <p class="fw-medium">{{ userName }}</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                          <p class="text-muted mb-1">Email</p>
+                          <p class="fw-medium">{{ userEmail }}</p>
+                        </div>
+                        <div class="col-md-6">
+                          <p class="text-muted mb-1">Statut du compte</p>
+                          <span class="badge bg-warning">En attente de confirmation</span>
+                        </div>
+                        <div class="col-md-6">
+                          <p class="text-muted mb-1">ID de confirmation</p>
+                          <code class="small">{{ confirmationUuid }}</code>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Instructions -->
+                  <div class="alert alert-info mb-4">
+                    <div class="d-flex">
+                      <i class="bi bi-info-circle me-3 fs-4"></i>
+                      <div>
+                        <h6 class="alert-heading">Instructions importantes</h6>
+                        <ul class="mb-0 ps-3">
+                          <li>Vérifiez votre boîte de réception et les spams</li>
+                          <li>Le lien de confirmation expire dans 24 heures</li>
+                          <li>Après confirmation, vous pourrez accéder à votre tableau de bord</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Boutons d'action -->
+                  <div class="d-flex flex-column flex-md-row justify-content-center gap-3 mb-4">
+                    <button class="btn btn-primary" (click)="resendConfirmationEmail()">
+                      <i class="bi bi-envelope me-2"></i>Renvoyer l'email
+                    </button>
+                    <button class="btn btn-outline-secondary" (click)="changeEmail()">
+                      <i class="bi bi-pencil me-2"></i>Changer d'email
+                    </button>
+                    <button class="btn btn-outline-primary" routerLink="/login">
+                      <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+                    </button>
+                  </div>
+
+                  <!-- Aide -->
+                  <div class="text-center">
+                    <p class="text-muted small mb-0">
+                      Vous n'avez pas reçu l'email ?
+                      <a href="#" class="text-decoration-none">Contactez notre support</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Pied de page -->
+        <div class="text-center mt-4">
+          <p class="text-muted small">
+            Déjà un compte ? 
+            <a routerLink="/login" class="text-primary text-decoration-none">Connectez-vous</a>
+          </p>
+          <p class="text-muted small mb-0">
+            © 2023 Planium. Tous droits réservés.
+            <a href="#" class="text-decoration-none ms-2">Conditions d'utilisation</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

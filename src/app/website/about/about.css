@@ -1,0 +1,359 @@
+/* about.component.css */
+:root {
+  --primary-color: #4361ee;
+  --primary-light: #eef1ff;
+  --secondary-color: #3a0ca3;
+}
+
+.about-page {
+  padding-top: 76px; /* Compensation pour navbar fixe */
+}
+
+/* Hero Section */
+.about-hero {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(67, 97, 238, 0.05) 0%, rgba(67, 97, 238, 0.02) 100%);
+  top: -300px;
+  right: -200px;
+  z-index: 0;
+}
+
+.about-illustration {
+  position: relative;
+  z-index: 1;
+}
+
+.illustration-card {
+  background: white;
+  position: relative;
+  z-index: 2;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.stat-item {
+  border: 2px solid var(--primary-light);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-5px);
+}
+
+/* Éléments flottants */
+.floating-element {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  animation: float 6s ease-in-out infinite;
+  z-index: 1;
+}
+
+.element-1 {
+  top: -20px;
+  left: -20px;
+  animation-delay: 0s;
+}
+
+.element-2 {
+  bottom: 30px;
+  right: 40px;
+  animation-delay: 2s;
+}
+
+.element-3 {
+  top: 40%;
+  right: -30px;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--primary-light), var(--primary-color));
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-date {
+  background: var(--primary-color);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+}
+
+.timeline-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  width: 45%;
+  position: relative;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+  align-self: flex-start;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+  align-self: flex-end;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.timeline-icon {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  top: -25px;
+}
+
+.timeline-item:nth-child(odd) .timeline-icon {
+  right: -25px;
+}
+
+.timeline-item:nth-child(even) .timeline-icon {
+  left: -25px;
+}
+
+/* Cartes de valeurs */
+.value-card {
+  transition: all 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-10px);
+}
+
+.value-card:hover .value-icon {
+  background-color: var(--primary-color) !important;
+}
+
+.value-card:hover .value-icon i {
+  color: white !important;
+}
+
+/* Équipe */
+.team-card {
+  transition: all 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+.team-avatar {
+  width: 120px;
+  height: 120px;
+  overflow: hidden;
+  border: 4px solid var(--primary-light);
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-social a {
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.team-social a:hover {
+  color: var(--primary-color) !important;
+  transform: translateY(-3px);
+}
+
+/* Cartes de statistiques */
+.stat-card {
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.stat-number {
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Graphiques de distribution */
+.distribution-chart {
+  padding: 1rem 0;
+}
+
+.chart-item {
+  margin-bottom: 1.5rem;
+}
+
+.chart-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Secteurs d'activité */
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.sector-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background: var(--primary-light);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.sector-item:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.sector-item:hover i {
+  color: white !important;
+}
+
+.sector-item i {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  transition: all 0.3s ease;
+}
+
+.sector-item span {
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .timeline::before {
+    left: 30px;
+  }
+  
+  .timeline-content {
+    width: calc(100% - 80px);
+    margin-left: 80px !important;
+    margin-right: 0 !important;
+  }
+  
+  .timeline-icon {
+    left: 5px !important;
+    right: auto !important;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sectors-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .floating-element {
+    display: none; /* Cacher sur mobile pour plus de simplicité */
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 3rem 0 !important;
+  }
+  
+  .display-3 {
+    font-size: 2.5rem;
+  }
+  
+  .timeline-content {
+    padding: 1.5rem;
+  }
+  
+  .team-avatar {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-on-scroll {
+  animation: fadeInUp 0.6s ease-out;
+}
