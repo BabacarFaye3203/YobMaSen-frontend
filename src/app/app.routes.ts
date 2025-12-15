@@ -12,49 +12,49 @@ import { AuthGuard } from './core/auth-gard-guard';
 
 export const routes: Routes = [
    {
-    title: 'Planium | Accueil',
+    title: 'YobMaSen | Accueil',
     path: '',
     component: Accueil
   },
   {
-    title: 'Planium | Accueil',
+    title: 'YobMaSen | Accueil',
     path: 'accueil',
     component: Accueil
   },
   {
-    title:'Planium | About',
+    title:'YobMaSen | About',
     path:'about',
     component: About
   },
   {
-    title:'Planium | Contact',
+    title:'YobMaSen | Contact',
     path:'contact',
     component: Contact
   },
    {
-    title: 'Planium | login',
+    title: 'YobMaSen | login',
     path: 'login',
     component: Login
   },
    {
-    title: 'Planium | faq',
+    title: 'YobMaSen | faq',
     path: 'faq',
     component: Faq
   },
    {
-    title: 'Planium | register',
+    title: 'YobMaSen | register',
     path: 'register',
     component: DemandeDemo
   },
  
   {
-    title: 'Planium | fotgot-password',
+    title: 'YobMaSen | fotgot-password',
     path: 'forgot-password',
     component: ForgotPassword
   },
   
   {
-    title: 'Planium | dashboard',
+    title: 'YobMaSen | dashboard',
     path: 'dashboard',
     component: Dashboard,
     canActivate: [AuthGuard] // Ajoutez vos guards ici si nécessaire
