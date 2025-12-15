@@ -10,7 +10,7 @@ import { ReactiveFormsModule } from '@angular/forms';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('PlaniumFront');
+  protected readonly title = signal('YobMaSen');
   protected readonly Accueil = Accueil;
   
 }

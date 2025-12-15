@@ -6,9 +6,9 @@
         <!-- En-tête -->
         <div class="text-center mb-5">
           <a routerLink="/" class="text-decoration-none">
-            <h1 class="fw-bold text-primary"><i class="bi bi-diagram-3 me-2"></i>Planium</h1>
+            <h1 class="fw-bold text-primary"><i class="bi bi-diagram-3 me-2"></i>YobMaSen</h1>
           </a>
-          <p class="text-muted">Créez votre compte pour gérer vos abonnements</p>
+          <p class="text-muted">Créez votre compte pour gérer votre activité</p>
         </div>
 
         <!-- Indicateur de progression -->
@@ -16,14 +16,9 @@
           <div class="col-12">
             <div class="progress-steps">
               <div class="steps-container">
-                <div class="step" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
-                  <div class="step-circle">1</div>
+                <div class="step" >
+                  <div class="step-circle">📝</div>
                   <div class="step-label">Informations personnelles</div>
-                </div>
-                <div class="step-line" [class.completed]="currentStep > 1"></div>
-                <div class="step" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
-                  <div class="step-circle">2</div>
-                  <div class="step-label">Confirmation</div>
                 </div>
               </div>
             </div>
@@ -39,7 +34,7 @@
                   <h3 class="fw-bold mb-4">Informations personnelles</h3>
                   <p class="text-muted mb-4">Remplissez vos informations pour créer votre compte.</p>
                   
-                  <form [formGroup]="stepOneForm" (ngSubmit)="onStepOneSubmit()" novalidate>
+                  <form [formGroup]="stepOneForm" (ngSubmit)="onSubmit()" novalidate>
                     <!-- Prénom et Nom -->
                     <div class="row mb-3">
                       <div class="col-md-6">
@@ -215,12 +210,12 @@
                         >
                       </div>
                       <div class="col-md-6">
-                        <label for="ice" class="form-label fw-medium">ICE (In Case of Emergency)</label>
+                        <label for="streetNumber" class="form-label fw-medium">Street Number</label>
                         <input 
                           type="text" 
                           class="form-control" 
-                          id="ice"
-                          formControlName="ice"
+                          id="streetNumber"
+                          formControlName="streetNumber"
                           placeholder="Contact d'urgence"
                         >
                       </div>
@@ -350,62 +345,57 @@
                       </div>
                     }
 
-                    <!-- Boutons -->
-                    <div class="d-flex justify-content-between">
-                      <a routerLink="/login" class="btn btn-outline-secondary">
-                        <i class="bi bi-arrow-left me-2"></i>Retour à la connexion
-                      </a>
-                      <button 
-                        type="submit" 
-                        class="btn btn-primary px-4"
-                        [disabled]="loading"
-                      >
-                        @if (!loading) {
-                          <span>Continuer <i class="bi bi-arrow-right ms-2"></i></span>
-                        }
-                        @if (loading) {
-                          <span>
-                            <span class="spinner-border spinner-border-sm me-2"></span>
-                            Traitement...
-                          </span>
-                        }
-                      </button>
+                    <!-- Bouton -->
+              <div class="d-grid gap-2">
+                <button 
+                  type="submit" 
+                  class="btn btn-primary btn-lg"
+                  [disabled]="loading"
+                >
+                  @if (loading) {
+                    <span class="spinner-border spinner-border-sm me-2"></span>
+                    Connexion en cours...
+                  } @else {
+                    S'inscrire
+                  }
+                </button>
                     </div>
                   </form>
                 </div>
 
                 <!-- Colonne de droite - Informations -->
+                 <!-- Colonne de droite - Informations -->
                 <div class="col-lg-6">
                   <div class="bg-light p-4 rounded h-100">
-                    <h5 class="fw-bold mb-4">Pourquoi créer un compte ?</h5>
+                    <h5 class="fw-bold mb-4">Rejoignez notre communauté !</h5>
                     
                     <div class="d-flex align-items-start mb-3">
                       <div class="feature-icon rounded-circle bg-primary bg-opacity-10 p-2 me-3">
-                        <i class="bi bi-graph-up text-primary"></i>
+                        <i class="bi bi-people-fill text-primary"></i>
                       </div>
                       <div>
-                        <h6 class="fw-medium">Analytics détaillés</h6>
-                        <p class="text-muted small">Suivez vos métriques clés en temps réel avec des tableaux de bord personnalisables.</p>
+                        <h6 class="fw-medium">Connectez-vous à la diaspora</h6>
+                        <p class="text-muted small">Trouvez des Sénégalais et Marocains près de chez vous et élargissez votre réseau.</p>
                       </div>
                     </div>
 
                     <div class="d-flex align-items-start mb-3">
                       <div class="feature-icon rounded-circle bg-primary bg-opacity-10 p-2 me-3">
-                        <i class="bi bi-credit-card text-primary"></i>
+                        <i class="bi bi-megaphone text-primary"></i>
                       </div>
                       <div>
-                        <h6 class="fw-medium">Facturation automatisée</h6>
-                        <p class="text-muted small">Configurez des plans d'abonnement flexibles avec facturation récurrente automatique.</p>
+                        <h6 class="fw-medium">Trouvez des services</h6>
+                        <p class="text-muted small">Transfert d'argent, transport, cours particuliers, location et bien plus.</p>
                       </div>
                     </div>
 
                     <div class="d-flex align-items-start mb-3">
                       <div class="feature-icon rounded-circle bg-primary bg-opacity-10 p-2 me-3">
-                        <i class="bi bi-people text-primary"></i>
+                        <i class="bi bi-house text-primary"></i>
                       </div>
                       <div>
-                        <h6 class="fw-medium">Gestion clients</h6>
-                        <p class="text-muted small">Portail client intuitif pour que vos abonnés gèrent leurs informations facilement.</p>
+                        <h6 class="fw-medium">Communautés locales</h6>
+                        <p class="text-muted small">Rejoignez ou créez des communautés par ville, région ou centre d'intérêt.</p>
                       </div>
                     </div>
 
@@ -414,23 +404,49 @@
                         <i class="bi bi-shield-check text-primary"></i>
                       </div>
                       <div>
-                        <h6 class="fw-medium">Sécurité maximale</h6>
-                        <p class="text-muted small">Données chiffrées et protocoles de sécurité avancés pour protéger vos informations.</p>
+                        <h6 class="fw-medium">Sécurité garantie</h6>
+                        <p class="text-muted small">Profils vérifiés, modération active et conseils de sécurité pour vos transactions.</p>
+                      </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top">
+                      <h6 class="fw-bold mb-3">Nos membres disent :</h6>
+                      <div class="testimonial mb-3">
+                        <p class="text-muted small mb-2">
+                          <i class="bi bi-quote text-primary"></i>
+                          "Grâce à YobMaSen, j'ai trouvé un transporteur fiable pour envoyer des colis au Sénégal."
+                        </p>
+                        <p class="text-muted small mb-0">
+                          <strong>— Amadou, Paris</strong>
+                        </p>
+                      </div>
+                      <div class="testimonial">
+                        <p class="text-muted small mb-2">
+                          <i class="bi bi-quote text-primary"></i>
+                          "La communauté de Dakar m'a beaucoup aidé quand je suis arrivé de France."
+                        </p>
+                        <p class="text-muted small mb-0">
+                          <strong>— Fatima, Dakar</strong>
+                        </p>
                       </div>
                     </div>
 
                     <div class="mt-4 pt-3 border-top">
                       <p class="small text-muted mb-2">
                         <i class="bi bi-check-circle text-success me-1"></i>
-                        Essai gratuit de 14 jours
+                        Inscription gratuite
                       </p>
                       <p class="small text-muted mb-2">
                         <i class="bi bi-check-circle text-success me-1"></i>
-                        Aucune carte de crédit requise
+                        12,000+ membres actifs
+                      </p>
+                      <p class="small text-muted mb-2">
+                        <i class="bi bi-check-circle text-success me-1"></i>
+                        Communautés dans 25+ pays
                       </p>
                       <p class="small text-muted">
                         <i class="bi bi-check-circle text-success me-1"></i>
-                        Support dédié 24/7
+                        Support communautaire
                       </p>
                     </div>
                   </div>
@@ -440,90 +456,7 @@
           </div>
         }
 
-        <!-- Étape 2 : Confirmation -->
-        @if (currentStep === 2) {
-          <div class="card border-0 shadow-lg">
-            <div class="card-body p-5">
-              <div class="row justify-content-center">
-                <div class="col-lg-8 text-center">
-                  <!-- Animation de succès -->
-                  <div class="success-animation mb-4">
-                    <div class="checkmark-circle">
-                      <div class="checkmark"></div>
-                    </div>
-                  </div>
-
-                  <h3 class="fw-bold mb-3">Inscription presque terminée !</h3>
-                  <p class="text-muted mb-4">
-                    Nous avons envoyé un email de confirmation à <strong>{{ userEmail }}</strong>.
-                    Veuillez vérifier votre boîte de réception et cliquer sur le lien pour activer votre compte.
-                  </p>
-
-                  <!-- Informations de confirmation -->
-                  <div class="card border mb-4">
-                    <div class="card-body">
-                      <div class="row">
-                        <div class="col-md-6 mb-3">
-                          <p class="text-muted mb-1">Nom complet</p>
-                          <p class="fw-medium">{{ userName }}</p>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                          <p class="text-muted mb-1">Email</p>
-                          <p class="fw-medium">{{ userEmail }}</p>
-                        </div>
-                        <div class="col-md-6">
-                          <p class="text-muted mb-1">Statut du compte</p>
-                          <span class="badge bg-warning">En attente de confirmation</span>
-                        </div>
-                        <div class="col-md-6">
-                          <p class="text-muted mb-1">ID de confirmation</p>
-                          <code class="small">{{ confirmationUuid }}</code>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Instructions -->
-                  <div class="alert alert-info mb-4">
-                    <div class="d-flex">
-                      <i class="bi bi-info-circle me-3 fs-4"></i>
-                      <div>
-                        <h6 class="alert-heading">Instructions importantes</h6>
-                        <ul class="mb-0 ps-3">
-                          <li>Vérifiez votre boîte de réception et les spams</li>
-                          <li>Le lien de confirmation expire dans 24 heures</li>
-                          <li>Après confirmation, vous pourrez accéder à votre tableau de bord</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Boutons d'action -->
-                  <div class="d-flex flex-column flex-md-row justify-content-center gap-3 mb-4">
-                    <button class="btn btn-primary" (click)="resendConfirmationEmail()">
-                      <i class="bi bi-envelope me-2"></i>Renvoyer l'email
-                    </button>
-                    <button class="btn btn-outline-secondary" (click)="changeEmail()">
-                      <i class="bi bi-pencil me-2"></i>Changer d'email
-                    </button>
-                    <button class="btn btn-outline-primary" routerLink="/login">
-                      <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
-                    </button>
-                  </div>
-
-                  <!-- Aide -->
-                  <div class="text-center">
-                    <p class="text-muted small mb-0">
-                      Vous n'avez pas reçu l'email ?
-                      <a href="#" class="text-decoration-none">Contactez notre support</a>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        }
-
+        
         <!-- Pied de page -->
         <div class="text-center mt-4">
           <p class="text-muted small">

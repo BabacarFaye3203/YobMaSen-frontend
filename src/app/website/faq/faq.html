@@ -9,7 +9,7 @@
             <i class="bi bi-question-circle me-3"></i>Questions fréquentes
           </h1>
           <p class="lead mb-4">
-            Trouvez rapidement des réponses à vos questions sur Planium
+            Trouvez rapidement des réponses à vos questions sur YobMaSen
           </p>
           
           <!-- Barre de recherche -->
@@ -198,7 +198,7 @@
               <h4 class="mb-3">Aucune question trouvée</h4>
               <p class="text-muted mb-4">
                 Aucune question ne correspond à votre recherche "{{ searchQuery }}". 
-                Essayez d'autres termes ou contactez notre support.
+                Essayez d'autres termes ou contactez notre support communautaire.
               </p>
               <div class="d-flex justify-content-center gap-3">
                 <button class="btn btn-primary" (click)="clearSearch()">
@@ -230,9 +230,9 @@
               </div>
               <div class="col-md-4 text-center mb-3">
                 <div class="stat-card p-4 rounded bg-light">
-                  <i class="bi bi-clock-history display-4 text-warning mb-3"></i>
-                  <h3 class="fw-bold">24h</h3>
-                  <p class="text-muted mb-0">Temps de réponse moyen</p>
+                  <i class="bi bi-people display-4 text-warning mb-3"></i>
+                  <h3 class="fw-bold">{{ communityCount }}</h3>
+                  <p class="text-muted mb-0">Communautés actives</p>
                 </div>
               </div>
             </div>
@@ -249,7 +249,7 @@
         <div class="row mb-5">
           <div class="col-lg-8 mx-auto text-center">
             <h2 class="display-6 fw-bold mb-3">Questions les plus populaires</h2>
-            <p class="text-muted">Les questions les plus fréquemment posées par nos utilisateurs</p>
+            <p class="text-muted">Les questions les plus fréquemment posées par nos membres</p>
           </div>
         </div>
         
@@ -290,43 +290,43 @@
       <div class="row justify-content-center">
         <div class="col-lg-8 text-center">
           <div class="contact-card bg-primary text-white rounded-3 p-5">
-            <h2 class="fw-bold mb-3">Vous ne trouvez pas votre réponse ?</h2>
+            <h2 class="fw-bold mb-3">Besoin d'aide supplémentaire ?</h2>
             <p class="mb-4 opacity-75">
-              Notre équipe de support est disponible 24h/24 et 7j/7 pour vous aider.
+              Notre équipe de support communautaire et nos modérateurs sont là pour vous aider.
             </p>
             <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
               <a routerLink="/contact" class="btn btn-light btn-lg">
                 <i class="bi bi-headset me-2"></i>Contacter le support
               </a>
-              <a href="mailto:support@planium.com" class="btn btn-outline-light btn-lg">
-                <i class="bi bi-envelope me-2"></i>support@planium.com
+              <a href="mailto:support@yobmasen.com" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-envelope me-2"></i>support@yobmasen.com
               </a>
             </div>
             <div class="row mt-5 pt-4 border-top border-white border-opacity-25">
               <div class="col-md-4">
                 <div class="d-flex align-items-center justify-content-center mb-3">
-                  <i class="bi bi-clock-history fs-1 me-3"></i>
+                  <i class="bi bi-whatsapp fs-1 me-3"></i>
                   <div class="text-start">
-                    <p class="mb-0 fw-medium">24h/24</p>
-                    <p class="small opacity-75 mb-0">Support disponible</p>
+                    <p class="mb-0 fw-medium">Support WhatsApp</p>
+                    <p class="small opacity-75 mb-0">Rapide et direct</p>
                   </div>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="d-flex align-items-center justify-content-center mb-3">
-                  <i class="bi bi-chat-left-text fs-1 me-3"></i>
+                  <i class="bi bi-people fs-1 me-3"></i>
                   <div class="text-start">
-                    <p class="mb-0 fw-medium">Chat en direct</p>
-                    <p class="small opacity-75 mb-0">Réponse instantanée</p>
+                    <p class="mb-0 fw-medium">Communauté</p>
+                    <p class="small opacity-75 mb-0">Entraide entre membres</p>
                   </div>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="d-flex align-items-center justify-content-center mb-3">
-                  <i class="bi bi-telephone fs-1 me-3"></i>
+                  <i class="bi bi-shield-check fs-1 me-3"></i>
                   <div class="text-start">
-                    <p class="mb-0 fw-medium">+33 1 23 45 67 89</p>
-                    <p class="small opacity-75 mb-0">Support téléphonique</p>
+                    <p class="mb-0 fw-medium">Sécurité</p>
+                    <p class="small opacity-75 mb-0">Annonces vérifiées</p>
                   </div>
                 </div>
               </div>

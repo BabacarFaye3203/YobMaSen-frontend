@@ -1,372 +1,251 @@
-// faq.component.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
 interface FAQ {
   id: number;
-  category: string;
-  categoryId: string;
   question: string;
   answer: string;
   shortAnswer: string;
+  category: string;
+  categoryId: string;
   tags: string[];
   views: number;
   helpful: number;
   unhelpful: number;
   feedback?: 'helpful' | 'unhelpful';
-  related?: { label: string; url: string }[];
+  related?: Array<{ label: string; url: string }>;
 }
 
 interface Category {
   id: string;
   name: string;
-  description: string;
   icon: string;
+  description: string;
 }
 
 @Component({
   selector: 'app-faq',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterLink,
-    FormsModule
-  ],
-  templateUrl: './faq.html',
-  styleUrls: ['./faq.css']
+  imports: [CommonModule, FormsModule, RouterModule],
+  templateUrl: './faq.html'
 })
 export class Faq implements OnInit {
-  // Données FAQ
-  faqs: FAQ[] = [];
-  filteredFAQs: FAQ[] = [];
-  popularFAQs: FAQ[] = [];
-  
-  // Catégories
-  categories: Category[] = [
-    { 
-      id: 'general', 
-      name: 'Général', 
-      description: 'Questions générales sur Planium',
-      icon: 'bi bi-house'
-    },
-    { 
-      id: 'account', 
-      name: 'Compte', 
-      description: 'Gestion de compte et sécurité',
-      icon: 'bi bi-person'
-    },
-    { 
-      id: 'billing', 
-      name: 'Facturation', 
-      description: 'Paiements et abonnements',
-      icon: 'bi bi-credit-card'
-    },
-    { 
-      id: 'features', 
-      name: 'Fonctionnalités', 
-      description: 'Utilisation des fonctionnalités',
-      icon: 'bi bi-gear'
-    },
-    { 
-      id: 'integration', 
-      name: 'Intégrations', 
-      description: 'API et connexions externes',
-      icon: 'bi bi-plug'
-    },
-    { 
-      id: 'technical', 
-      name: 'Technique', 
-      description: 'Support technique et dépannage',
-      icon: 'bi bi-tools'
-    }
-  ];
-
-  // État
   searchQuery = '';
   activeCategory = 'all';
   helpfulCount = 0;
+  communityCount = 156; // Nombre de communautés actives
+  
+  categories: Category[] = [
+    {
+      id: 'inscription',
+      name: 'Inscription & Compte',
+      icon: 'bi bi-person-badge',
+      description: 'Création de compte, connexion, profil'
+    },
+    {
+      id: 'communautes',
+      name: 'Communautés',
+      icon: 'bi bi-people-fill',
+      description: 'Création, gestion et adhésion aux communautés'
+    },
+    {
+      id: 'annonces',
+      name: 'Annonces & Services',
+      icon: 'bi bi-megaphone',
+      description: 'Publication et recherche d\'annonces'
+    },
+    {
+      id: 'securite',
+      name: 'Sécurité & Confiance',
+      icon: 'bi bi-shield-check',
+      description: 'Sécurité des transactions et profils vérifiés'
+    },
+    {
+      id: 'paiement',
+      name: 'Abonnements & Paiements',
+      icon: 'bi bi-credit-card',
+      description: 'Plans tarifaires et modes de paiement'
+    },
+    {
+      id: 'technique',
+      name: 'Support Technique',
+      icon: 'bi bi-gear',
+      description: 'Problèmes techniques et assistance'
+    }
+  ];
 
-  ngOnInit(): void {
-    this.loadFAQs();
+  faqs: FAQ[] = [
+    {
+      id: 1,
+      question: 'Comment créer une communauté sur YobMaSen ?',
+      answer: 'Pour créer une communauté :<br>1. Connectez-vous à votre compte<br>2. Allez dans "Mes Communautés"<br>3. Cliquez sur "Créer une communauté"<br>4. Remplissez les informations : nom, description, ville, type de communauté<br>5. Choisissez un plan (gratuit ou premium)<br>6. Validez la création<br><br>Votre communauté sera visible après validation par nos modérateurs (sous 24h).',
+      shortAnswer: 'Via votre compte, section "Mes Communautés", en choisissant un plan adapté.',
+      category: 'Communautés',
+      categoryId: 'communautes',
+      tags: ['création', 'communauté', 'modération'],
+      views: 1245,
+      helpful: 89,
+      unhelpful: 3,
+      related: [
+        { label: 'Guide création communauté', url: '/guides/communautes' },
+        { label: 'Tarifs communautés', url: '/pricing' }
+      ]
+    },
+    {
+      id: 2,
+      question: 'Comment publier une annonce de service ?',
+      answer: 'Pour publier une annonce :<br>1. Connectez-vous<br>2. Cliquez sur "Publier une annonce"<br>3. Sélectionnez la catégorie (transfert, transport, vente, etc.)<br>4. Remplissez les détails du service<br>5. Définissez la visibilité (publique ou communauté uniquement)<br>6. Ajoutez des photos si nécessaire<br>7. Publiez<br><br>Les annonces sont gratuites pour les membres, avec des options de mise en avant disponibles.',
+      shortAnswer: 'Connectez-vous et utilisez le bouton "Publier une annonce" en choisissant la catégorie appropriée.',
+      category: 'Annonces & Services',
+      categoryId: 'annonces',
+      tags: ['publication', 'services', 'gratuit'],
+      views: 987,
+      helpful: 76,
+      unhelpful: 2
+    },
+    {
+      id: 3,
+      question: 'Comment garantir la sécurité des transactions ?',
+      answer: 'YobMaSen propose plusieurs niveaux de sécurité :<br><br><strong>Pour les membres :</strong><br>• Profils vérifiés avec badge "Vérifié"<br>• Système d\'avis et de notation<br>• Messagerie interne sécurisée<br>• Signalement des abus<br><br><strong>Pour les transactions :</strong><br>• Recommandation de paiement en main propre<br>• Conseils de prudence<br>• Support en cas de litige<br><br>Nous ne stockons pas d\'informations bancaires sensibles.',
+      shortAnswer: 'Profils vérifiés, système d\'avis, messagerie sécurisée et conseils de sécurité.',
+      category: 'Sécurité & Confiance',
+      categoryId: 'securite',
+      tags: ['sécurité', 'confiance', 'transactions'],
+      views: 856,
+      helpful: 92,
+      unhelpful: 1
+    },
+    {
+      id: 4,
+      question: 'Quelle est la différence entre membre gratuit et communauté premium ?',
+      answer: '<strong>Membre Gratuit :</strong><br>• Consultation des annonces<br>• Jusqu\'à 3 communautés<br>• 2 annonces mensuelles<br>• Contact basique<br><br><strong>Communauté Premium (9,99€/mois) :</strong><br>• Création de communauté<br>• Jusqu\'à 500 membres<br>• Annonces illimitées<br>• Modération avancée<br>• Fil d\'actualités<br>• Statistiques de base<br><br><strong>Pro (19,99€/mois) :</strong><br>• Tous les avantages +<br>• Mise en avant des annonces<br>• Membres illimités<br>• Badge "Vérifié"<br>• Statistiques détaillées',
+      shortAnswer: 'Gratuit : consultation limitée. Premium : création communauté avec outils de gestion. Pro : avantages étendus.',
+      category: 'Abonnements & Paiements',
+      categoryId: 'paiement',
+      tags: ['tarifs', 'abonnement', 'comparaison'],
+      views: 723,
+      helpful: 68,
+      unhelpful: 5
+    },
+    {
+      id: 5,
+      question: 'Comment signaler un profil ou une annonce suspecte ?',
+      answer: 'Pour signaler un contenu :<br>1. Sur le profil ou l\'annonce concerné(e)<br>2. Cliquez sur les trois points (⋯)<br>3. Sélectionnez "Signaler"<br>4. Choisissez la raison du signalement<br>5. Ajoutez des détails si nécessaire<br>6. Envoyez le signalement<br><br>Notre équipe de modération traite les signalements sous 24h. Vous pouvez aussi contacter directement le support.',
+      shortAnswer: 'Utilisez l\'option "Signaler" sur le profil ou l\'annonce, notre équipe intervient rapidement.',
+      category: 'Sécurité & Confiance',
+      categoryId: 'securite',
+      tags: ['signalement', 'modération', 'sécurité'],
+      views: 654,
+      helpful: 71,
+      unhelpful: 2
+    },
+    {
+      id: 6,
+      question: 'Comment trouver des services près de chez moi ?',
+      answer: 'Plusieurs méthodes de recherche :<br><br><strong>Recherche géolocalisée :</strong><br>• Activez la géolocalisation<br>• Les annonces proches s\'affichent automatiquement<br><br><strong>Recherche par ville :</strong><br>• Utilisez le filtre "Ville"<br>• Sélectionnez votre ville ou celle recherchée<br><br><strong>Recherche par communauté :</strong><br>• Rejoignez une communauté locale<br>• Consultez les annonces de ses membres<br><br>Vous pouvez aussi utiliser les mots-clés et catégories.',
+      shortAnswer: 'Géolocalisation, filtres par ville/communauté, ou recherche par mots-clés.',
+      category: 'Annonces & Services',
+      categoryId: 'annonces',
+      tags: ['recherche', 'géolocalisation', 'filtres'],
+      views: 598,
+      helpful: 64,
+      unhelpful: 3
+    },
+    {
+      id: 7,
+      question: 'Comment modifier mes informations personnelles ?',
+      answer: 'Pour modifier vos informations :<br>1. Connectez-vous<br>2. Allez dans "Mon Profil"<br>3. Cliquez sur "Modifier le profil"<br>4. Mettez à jour les champs souhaités<br>5. Sauvegardez les modifications<br><br><strong>Informations modifiables :</strong><br>• Photo de profil<br>• Nom et prénom<br>• Ville de résidence<br>• Numéro de téléphone<br>• Préférences de notifications<br><br>Certaines informations (email) nécessitent une vérification.',
+      shortAnswer: 'Dans "Mon Profil", section "Modifier le profil".',
+      category: 'Inscription & Compte',
+      categoryId: 'inscription',
+      tags: ['profil', 'modification', 'compte'],
+      views: 542,
+      helpful: 59,
+      unhelpful: 1
+    },
+    {
+      id: 8,
+      question: 'Comment contacter un annonceur ?',
+      answer: 'Pour contacter un annonceur :<br>1. Sur l\'annonce qui vous intéresse<br>2. Cliquez sur "Contacter"<br>3. Utilisez la messagerie interne sécurisée<br>4. Échangez les détails nécessaires<br><br><strong>Conseils :</strong><br>• Soyez clair sur votre demande<br>• Discutez des modalités (prix, lieu, etc.)<br>• Évitez de partager des informations sensibles<br>• Préférez les rencontres dans des lieux publics<br><br>Le système de messagerie préserve votre confidentialité.',
+      shortAnswer: 'Bouton "Contacter" sur l\'annonce, messagerie interne sécurisée.',
+      category: 'Annonces & Services',
+      categoryId: 'annonces',
+      tags: ['contact', 'messagerie', 'annonceurs'],
+      views: 487,
+      helpful: 53,
+      unhelpful: 2
+    },
+    {
+      id: 9,
+      question: 'Quels modes de paiement sont acceptés ?',
+      answer: 'Pour les abonnements communautés :<br>• Carte bancaire (Visa, Mastercard)<br>• PayPal<br>• Orange Money (Sénégal)<br>• Wave (Sénégal)<br>• Carte rechargeable prépayée<br><br><strong>Pour les services entre membres :</strong><br>Nous ne gérons pas directement les paiements entre membres. Nous recommandons :<br>• Paiement en main propre<br>• Services de transfert d\'argent fiables<br>• Éviter les virements à l\'avance à des inconnus<br><br>Consultez nos conseils de sécurité.',
+      shortAnswer: 'Abonnements : cartes, PayPal, mobile money. Services entre membres : recommandations de sécurité.',
+      category: 'Abonnements & Paiements',
+      categoryId: 'paiement',
+      tags: ['paiement', 'abonnement', 'sécurité'],
+      views: 432,
+      helpful: 48,
+      unhelpful: 4
+    },
+    {
+      id: 10,
+      question: 'Comment supprimer mon compte ?',
+      answer: 'Pour supprimer votre compte :<br>1. Connectez-vous<br>2. Allez dans "Paramètres du compte"<br>3. Descendez jusqu\'à "Supprimer le compte"<br>4. Confirmez votre mot de passe<br>5. Lisez les conséquences<br>6. Confirmez la suppression<br><br><strong>Conséquences :</strong><br>• Toutes vos données seront supprimées<br>• Vos annonces seront retirées<br>• Vous serez retiré des communautés<br>• L\'action est irréversible<br><br>Vous pouvez aussi désactiver temporairement votre compte.',
+      shortAnswer: 'Dans "Paramètres du compte", section "Supprimer le compte" (irréversible).',
+      category: 'Inscription & Compte',
+      categoryId: 'inscription',
+      tags: ['compte', 'suppression', 'paramètres'],
+      views: 389,
+      helpful: 42,
+      unhelpful: 2
+    }
+  ];
+
+  filteredFAQs: FAQ[] = [];
+  popularFAQs: FAQ[] = [];
+
+  ngOnInit() {
     this.filteredFAQs = [...this.faqs];
-    this.updatePopularFAQs();
+    this.popularFAQs = [...this.faqs]
+      .sort((a, b) => b.views - a.views)
+      .slice(0, 3);
     this.calculateHelpfulCount();
   }
 
-  // Charger les données FAQ
-  loadFAQs(): void {
-    this.faqs = [
-      {
-        id: 1,
-        category: 'Général',
-        categoryId: 'general',
-        question: 'Qu\'est-ce que Planium ?',
-        answer: `
-          <p><strong>Planium</strong> est une plateforme SaaS complète pour la gestion des plans d'abonnement.</p>
-          <p>Nous offrons :</p>
-          <ul>
-            <li>Gestion des abonnements et facturation récurrente</li>
-            <li>Analytics détaillés et rapports personnalisés</li>
-            <li>Portail client self-service</li>
-            <li>Intégrations avec les principaux outils de paiement</li>
-            <li>API complète pour les développeurs</li>
-          </ul>
-          <p>Notre mission est de simplifier la gestion des revenus récurrents pour les entreprises de toutes tailles.</p>
-        `,
-        shortAnswer: 'Plateforme de gestion des abonnements avec facturation automatisée et analytics.',
-        tags: ['présentation', 'fonctionnalités', 'bienvenue'],
-        views: 1245,
-        helpful: 89,
-        unhelpful: 5,
-        related: [
-          { label: 'Page d\'accueil', url: '/' },
-          { label: 'Fonctionnalités', url: '/features' }
-        ]
-      },
-      {
-        id: 2,
-        category: 'Compte',
-        categoryId: 'account',
-        question: 'Comment créer un compte ?',
-        answer: `
-          <p>Pour créer un compte Planium :</p>
-          <ol>
-            <li>Rendez-vous sur la <a href="/register">page d'inscription</a></li>
-            <li>Remplissez le formulaire avec vos informations</li>
-            <li>Confirmez votre adresse email via le lien envoyé</li>
-            <li>Connectez-vous et configurez votre compte</li>
-          </ol>
-          <p><strong>Remarque :</strong> L'essai gratuit de 14 jours commence immédiatement après la confirmation.</p>
-        `,
-        shortAnswer: 'Inscrivez-vous via notre formulaire et confirmez votre email.',
-        tags: ['inscription', 'compte', 'démarrage'],
-        views: 987,
-        helpful: 76,
-        unhelpful: 3,
-        related: [
-          { label: 'S\'inscrire', url: '/register' },
-          { label: 'Tarifs', url: '/pricing' }
-        ]
-      },
-      {
-        id: 3,
-        category: 'Facturation',
-        categoryId: 'billing',
-        question: 'Quels modes de paiement acceptez-vous ?',
-        answer: `
-          <p>Nous acceptons les modes de paiement suivants :</p>
-          <ul>
-            <li><strong>Carte de crédit :</strong> Visa, Mastercard, American Express</li>
-            <li><strong>Prélèvement bancaire :</strong> SEPA (Zone Euro)</li>
-            <li><strong>PayPal :</strong> Pour les paiements internationaux</li>
-            <li><strong>Stripe :</strong> Pour les paiements sécurisés</li>
-          </ul>
-          <p><strong>Important :</strong> Les paiements sont sécurisés et cryptés. Nous ne stockons jamais vos données bancaires.</p>
-        `,
-        shortAnswer: 'Cartes bancaires, prélèvements SEPA, PayPal et Stripe.',
-        tags: ['paiement', 'carte', 'sécurité'],
-        views: 856,
-        helpful: 92,
-        unhelpful: 2
-      },
-      {
-        id: 4,
-        category: 'Fonctionnalités',
-        categoryId: 'features',
-        question: 'Comment configurer des plans d\'abonnement ?',
-        answer: `
-          <p>Configuration des plans d'abonnement :</p>
-          <ol>
-            <li>Accédez à la section "Plans" dans votre tableau de bord</li>
-            <li>Cliquez sur "Créer un nouveau plan"</li>
-            <li>Définissez :
-              <ul>
-                <li>Nom et description du plan</li>
-                <li>Prix (mensuel/annuel)</li>
-                <li>Période d'essai gratuit (optionnel)</li>
-                <li>Fonctionnalités incluses</li>
-                <li>Limites d'utilisation</li>
-              </ul>
-            </li>
-            <li>Sauvegardez et activez le plan</li>
-          </ol>
-          <p><strong>Astuce :</strong> Vous pouvez créer jusqu'à 10 plans différents dans l'offre Pro.</p>
-        `,
-        shortAnswer: 'Via le tableau de bord, créez et personnalisez vos plans en quelques clics.',
-        tags: ['plans', 'configuration', 'tableau de bord'],
-        views: 743,
-        helpful: 81,
-        unhelpful: 4
-      },
-      {
-        id: 5,
-        category: 'Technique',
-        categoryId: 'technical',
-        question: 'Comment fonctionne l\'API Planium ?',
-        answer: `
-          <p>Notre API REST permet d'intégrer Planium à vos systèmes :</p>
-          <pre><code>// Exemple de création d'un client
-POST /api/v1/customers
-{
-  "email": "client@example.com",
-  "name": "John Doe",
-  "plan": "pro_monthly"
-}</code></pre>
-          <p><strong>Documentation :</strong> Consultez notre <a href="/api-docs">documentation complète</a>.</p>
-          <p><strong>Limites :</strong> L'API est disponible à partir du plan Pro avec 10 000 requêtes/mois.</p>
-        `,
-        shortAnswer: 'API REST complète pour l\'intégration avec vos systèmes.',
-        tags: ['api', 'développement', 'intégration'],
-        views: 512,
-        helpful: 45,
-        unhelpful: 8,
-        related: [
-          { label: 'Documentation API', url: '/api-docs' },
-          { label: 'Exemples d\'intégration', url: '/integrations' }
-        ]
-      },
-      {
-        id: 6,
-        category: 'Facturation',
-        categoryId: 'billing',
-        question: 'Puis-je changer de plan à tout moment ?',
-        answer: `
-          <p><strong>Oui</strong>, vous pouvez changer de plan à tout moment :</p>
-          <ul>
-            <li>Les changements sont appliqués immédiatement</li>
-            <li>Le prorata est calculé automatiquement</li>
-            <li>Aucune interruption de service</li>
-            <li>Historique complet des changements</li>
-          </ul>
-          <p><strong>Procédure :</strong></p>
-          <ol>
-            <li>Allez dans "Paramètres de facturation"</li>
-            <li>Sélectionnez "Changer de plan"</li>
-            <li>Choisissez le nouveau plan</li>
-            <li>Confirmez le changement</li>
-          </ol>
-        `,
-        shortAnswer: 'Oui, avec prorata automatique et sans interruption.',
-        tags: ['migration', 'plans', 'facturation'],
-        views: 698,
-        helpful: 67,
-        unhelpful: 6
-      },
-      {
-        id: 7,
-        category: 'Compte',
-        categoryId: 'account',
-        question: 'Comment réinitialiser mon mot de passe ?',
-        answer: `
-          <p>Pour réinitialiser votre mot de passe :</p>
-          <ol>
-            <li>Allez sur la <a href="/login">page de connexion</a></li>
-            <li>Cliquez sur "Mot de passe oublié ?"</li>
-            <li>Entrez votre adresse email</li>
-            <li>Suivez le lien dans l'email reçu</li>
-            <li>Créez un nouveau mot de passe</li>
-          </ol>
-          <p><strong>Sécurité :</strong> Le lien de réinitialisation expire après 1 heure.</p>
-          <p><strong>Problème ?</strong> Contactez notre support si vous ne recevez pas l'email.</p>
-        `,
-        shortAnswer: 'Via le lien "Mot de passe oublié" sur la page de connexion.',
-        tags: ['sécurité', 'connexion', 'mot de passe'],
-        views: 432,
-        helpful: 38,
-        unhelpful: 2
-      },
-      {
-        id: 8,
-        category: 'Intégrations',
-        categoryId: 'integration',
-        question: 'Quelles sont les intégrations disponibles ?',
-        answer: `
-          <p>Planium s'intègre avec :</p>
-          <div class="row">
-            <div class="col-md-6">
-              <h6>Outils de paiement</h6>
-              <ul>
-                <li>Stripe</li>
-                <li>PayPal</li>
-                <li>Mollie</li>
-              </ul>
-            </div>
-            <div class="col-md-6">
-              <h6>CRM & Marketing</h6>
-              <ul>
-                <li>HubSpot</li>
-                <li>Mailchimp</li>
-                <li>Zapier</li>
-              </ul>
-            </div>
-          </div>
-          <p><strong>Configuration :</strong> Accédez à "Intégrations" dans votre tableau de bord.</p>
-        `,
-        shortAnswer: 'Stripe, PayPal, HubSpot, Mailchimp, Zapier et plus encore.',
-        tags: ['intégrations', 'stripe', 'paypal', 'zapier'],
-        views: 567,
-        helpful: 49,
-        unhelpful: 3
-      }
-    ];
-  }
-
-  // Filtrer par recherche
-  filterFAQs(): void {
+  filterFAQs() {
     if (!this.searchQuery.trim()) {
-      this.filteredFAQs = this.filterByCategoryInternal(this.activeCategory);
+      this.filteredFAQs = this.activeCategory === 'all' 
+        ? [...this.faqs] 
+        : this.faqs.filter(faq => faq.categoryId === this.activeCategory);
       return;
     }
 
     const query = this.searchQuery.toLowerCase().trim();
-    this.filteredFAQs = this.faqs.filter(faq =>
-      faq.question.toLowerCase().includes(query) ||
-      faq.answer.toLowerCase().includes(query) ||
-      faq.tags.some(tag => tag.toLowerCase().includes(query)) ||
-      faq.category.toLowerCase().includes(query)
+    this.filteredFAQs = this.faqs.filter(faq => 
+      (faq.question.toLowerCase().includes(query) ||
+       faq.answer.toLowerCase().includes(query) ||
+       faq.tags.some(tag => tag.toLowerCase().includes(query))) &&
+      (this.activeCategory === 'all' || faq.categoryId === this.activeCategory)
     );
   }
 
-  // Filtrer par catégorie
-  filterByCategory(categoryId: string): void {
+  filterByCategory(categoryId: string) {
     this.activeCategory = categoryId;
-    this.searchQuery = '';
-    this.filteredFAQs = this.filterByCategoryInternal(categoryId);
-  }
-
-  private filterByCategoryInternal(categoryId: string): FAQ[] {
     if (categoryId === 'all') {
-      return [...this.faqs];
+      this.filteredFAQs = [...this.faqs];
+    } else {
+      this.filteredFAQs = this.faqs.filter(faq => faq.categoryId === categoryId);
     }
-    return this.faqs.filter(faq => faq.categoryId === categoryId);
-  }
-
-  // Effacer la recherche
-  clearSearch(): void {
     this.searchQuery = '';
-    this.filteredFAQs = this.filterByCategoryInternal(this.activeCategory);
   }
 
-  // Mettre à jour les FAQ populaires
-  updatePopularFAQs(): void {
-    this.popularFAQs = [...this.faqs]
-      .sort((a, b) => b.views - a.views)
-      .slice(0, 3)
-      .map(faq => ({
-        ...faq,
-        shortAnswer: faq.shortAnswer.substring(0, 100) + '...'
-      }));
-  }
-
-  // Compter le nombre de FAQ par catégorie
   getCategoryCount(categoryId: string): number {
     return this.faqs.filter(faq => faq.categoryId === categoryId).length;
   }
 
-  // Marquer comme utile
-  markHelpful(faqId: number): void {
+  markHelpful(faqId: number) {
     const faq = this.faqs.find(f => f.id === faqId);
     if (faq) {
       if (faq.feedback === 'helpful') {
@@ -381,8 +260,7 @@ POST /api/v1/customers
     }
   }
 
-  // Marquer comme inutile
-  markUnhelpful(faqId: number): void {
+  markUnhelpful(faqId: number) {
     const faq = this.faqs.find(f => f.id === faqId);
     if (faq) {
       if (faq.feedback === 'unhelpful') {
@@ -397,55 +275,33 @@ POST /api/v1/customers
     }
   }
 
-  // Calculer le nombre total de réponses utiles
-  calculateHelpfulCount(): void {
+  calculateHelpfulCount() {
     this.helpfulCount = this.faqs.reduce((sum, faq) => sum + faq.helpful, 0);
   }
 
-  // Copier dans le presse-papier
-  async copyToClipboard(faq: FAQ): Promise<void> {
-    const text = `Question: ${faq.question}\n\nRéponse: ${faq.shortAnswer}\n\nSource: Planium FAQ`;
-    
-    try {
-      await navigator.clipboard.writeText(text);
-      
-      // Animation de feedback
-      const button = document.querySelector(`[data-faq-id="${faq.id}"]`) as HTMLElement;
-      if (button) {
-        button.classList.add('copied');
-        setTimeout(() => button.classList.remove('copied'), 300);
-      }
-      
-      // Notification (vous pourriez utiliser un toast dans une vraie app)
-      console.log('Copié dans le presse-papier !');
-    } catch (err) {
-      console.error('Erreur lors de la copie :', err);
-    }
+  clearSearch() {
+    this.searchQuery = '';
+    this.filterByCategory('all');
   }
 
-  // Faire défiler vers une FAQ spécifique
-  scrollToFaq(faqId: number): void {
+  copyToClipboard(faq: FAQ) {
+    const text = `Question: ${faq.question}\n\nRéponse: ${faq.answer.replace(/<br>/g, '\n').replace(/<[^>]*>/g, '')}`;
+    navigator.clipboard.writeText(text).then(() => {
+      // Vous pouvez ajouter une notification toast ici
+      alert('Réponse copiée dans le presse-papier !');
+    });
+  }
+
+  scrollToFaq(faqId: number) {
+    // Implémentation du scroll vers la FAQ spécifique
     const element = document.getElementById(`faqCollapse${faqId - 1}`);
     if (element) {
-      // Ouvrir l'accordéon
-      const button = document.querySelector(`[data-bs-target="#faqCollapse${faqId - 1}"]`) as HTMLElement;
-      if (button && button.classList.contains('collapsed')) {
-        button.click();
+      element.scrollIntoView({ behavior: 'smooth' });
+      // Ouvrir l'accordéon si fermé
+      const button = document.querySelector(`[data-bs-target="#faqCollapse${faqId - 1}"]`);
+      if (button && !button.classList.contains('collapsed')) {
+        (button as HTMLElement).click();
       }
-      
-      // Faire défiler
-      setTimeout(() => {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 300);
-    }
-  }
-
-  // Simuler l'incrémentation des vues
-  incrementViews(faqId: number): void {
-    const faq = this.faqs.find(f => f.id === faqId);
-    if (faq) {
-      faq.views++;
-      this.updatePopularFAQs();
     }
   }
 }

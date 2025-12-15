@@ -6,18 +6,18 @@
       <div class="row align-items-center">
         <div class="col-lg-6 mb-5 mb-lg-0">
           <h1 class="display-3 fw-bold mb-4">
-            Nous sommes là pour <span class="text-primary">vous aider</span>
+            Contactez notre <span class="text-primary">communauté</span>
           </h1>
           <p class="lead mb-4">
-            Notre équipe de support est disponible 24h/24 et 7j/7 pour répondre 
-            à vos questions et vous accompagner dans la réussite de votre entreprise.
+            Notre équipe de support communautaire et nos modérateurs sont disponibles 
+            pour vous aider, que vous ayez des questions ou besoin d'assistance.
           </p>
           <div class="d-flex flex-wrap gap-3">
             <a href="#contact-form" class="btn btn-primary btn-lg px-4 py-3">
               <i class="bi bi-envelope me-2"></i>Nous contacter
             </a>
-            <a href="tel:+33123456789" class="btn btn-outline-primary btn-lg px-4 py-3">
-              <i class="bi bi-telephone me-2"></i>Appeler maintenant
+            <a href="tel:+212619336478" class="btn btn-outline-primary btn-lg px-4 py-3">
+              <i class="bi bi-whatsapp me-2"></i>WhatsApp
             </a>
           </div>
         </div>
@@ -27,14 +27,14 @@
               <div class="card-body p-4">
                 <div class="support-stats">
                   <div class="stat-item text-center p-3">
-                    <i class="bi bi-clock-history display-4 text-primary mb-3"></i>
-                    <h4 class="fw-bold mb-2">24/7</h4>
-                    <p class="text-muted mb-0">Support disponible</p>
+                    <i class="bi bi-whatsapp display-4 text-success mb-3"></i>
+                    <h4 class="fw-bold mb-2">Support WhatsApp</h4>
+                    <p class="text-muted mb-0">Rapide et direct</p>
                   </div>
                   <div class="stat-item text-center p-3">
-                    <i class="bi bi-chat-left-text display-4 text-success mb-3"></i>
-                    <h4 class="fw-bold mb-2">&lt; 1h</h4>
-                    <p class="text-muted mb-0">Temps de réponse moyen</p>
+                    <i class="bi bi-people display-4 text-primary mb-3"></i>
+                    <h4 class="fw-bold mb-2">Communauté</h4>
+                    <p class="text-muted mb-0">Entraide entre membres</p>
                   </div>
                 </div>
                 <div class="mt-4 text-center">
@@ -43,8 +43,8 @@
                     <i class="bi bi-star-fill text-warning me-1"></i>
                     <i class="bi bi-star-fill text-warning me-1"></i>
                     <i class="bi bi-star-fill text-warning me-1"></i>
-                    <i class="bi bi-star-fill text-warning me-1"></i>
-                    <span class="ms-2">4.9/5 - Satisfaction client</span>
+                    <i class="bi bi-star-half text-warning me-1"></i>
+                    <span class="ms-2">4.7/5 - Satisfaction communauté</span>
                   </p>
                 </div>
               </div>
@@ -52,10 +52,10 @@
             
             <!-- Éléments décoratifs -->
             <div class="floating-element element-1">
-              <i class="bi bi-headset text-primary"></i>
+              <i class="bi bi-people-fill text-primary"></i>
             </div>
             <div class="floating-element element-2">
-              <i class="bi bi-lightning-charge text-warning"></i>
+              <i class="bi bi-shield-check text-success"></i>
             </div>
           </div>
         </div>
@@ -68,29 +68,29 @@
     <div class="container py-5">
       <div class="row mb-5">
         <div class="col-lg-8 mx-auto text-center">
-          <h2 class="display-5 fw-bold mb-3">Multiples façons de nous contacter</h2>
+          <h2 class="display-5 fw-bold mb-3">Plusieurs façons de nous joindre</h2>
           <p class="lead">Choisissez le canal qui vous convient le mieux</p>
         </div>
       </div>
 
       <div class="row g-4">
-        <!-- Chat en direct -->
+        <!-- WhatsApp -->
         <div class="col-md-6 col-lg-3">
-          <div class="channel-card card border-0 shadow-sm h-100" (click)="openLiveChat()">
+          <div class="channel-card card border-0 shadow-sm h-100" (click)="openWhatsApp()">
             <div class="card-body p-4 text-center">
-              <div class="channel-icon rounded-circle bg-primary bg-opacity-10 p-3 mb-4 mx-auto">
-                <i class="bi bi-chat-dots display-4 text-primary"></i>
+              <div class="channel-icon rounded-circle bg-success bg-opacity-10 p-3 mb-4 mx-auto">
+                <i class="bi bi-whatsapp display-4 text-success"></i>
               </div>
-              <h4 class="fw-bold mb-3">Chat en direct</h4>
+              <h4 class="fw-bold mb-3">WhatsApp</h4>
               <p class="text-muted mb-3">
-                Discussion instantanée avec notre équipe de support
+                Support rapide via WhatsApp
               </p>
               <div class="status-indicator d-flex align-items-center justify-content-center">
                 <span class="status-dot bg-success"></span>
                 <span class="ms-2 small">En ligne maintenant</span>
               </div>
-              <button class="btn btn-primary w-100 mt-3">
-                <i class="bi bi-chat-left me-2"></i>Démarrer le chat
+              <button class="btn btn-success w-100 mt-3">
+                <i class="bi bi-whatsapp me-2"></i>Envoyer un message
               </button>
             </div>
           </div>
@@ -105,11 +105,11 @@
               </div>
               <h4 class="fw-bold mb-3">Email</h4>
               <p class="text-muted mb-3">
-                Réponse garantie dans les 24 heures
+                Réponse dans les 24-48 heures
               </p>
               <div class="contact-email mb-3">
-                <a href="mailto:support@planium.com" class="text-primary fw-medium">
-                  support@planium.com
+                <a href="mailto:support@yobmasen.com" class="text-primary fw-medium">
+                  support@yobmasen.com
                 </a>
               </div>
               <button class="btn btn-outline-primary w-100" (click)="composeEmail()">
@@ -119,25 +119,22 @@
           </div>
         </div>
 
-        <!-- Téléphone -->
+        <!-- Forum Communauté -->
         <div class="col-md-6 col-lg-3">
           <div class="channel-card card border-0 shadow-sm h-100">
             <div class="card-body p-4 text-center">
-              <div class="channel-icon rounded-circle bg-primary bg-opacity-10 p-3 mb-4 mx-auto">
-                <i class="bi bi-telephone display-4 text-primary"></i>
+              <div class="channel-icon rounded-circle bg-warning bg-opacity-10 p-3 mb-4 mx-auto">
+                <i class="bi bi-people display-4 text-warning"></i>
               </div>
-              <h4 class="fw-bold mb-3">Téléphone</h4>
+              <h4 class="fw-bold mb-3">Forum Communauté</h4>
               <p class="text-muted mb-3">
-                Support téléphonique du lundi au vendredi
+                Posez vos questions à la communauté
               </p>
-              <div class="contact-phone mb-3">
-                <a href="tel:+33123456789" class="text-primary fw-medium">
-                  +33 1 23 45 67 89
-                </a>
-                <p class="small text-muted mt-1">9h-18h (CET)</p>
+              <div class="mt-3">
+                <span class="badge bg-light text-dark">12,000+ membres</span>
               </div>
-              <button class="btn btn-outline-primary w-100" (click)="callSupport()">
-                <i class="bi bi-telephone-outbound me-2"></i>Appeler
+              <button class="btn btn-outline-warning w-100 mt-3" routerLink="/forum">
+                <i class="bi bi-chat-left-dots me-2"></i>Accéder au forum
               </button>
             </div>
           </div>
@@ -147,18 +144,18 @@
         <div class="col-md-6 col-lg-3">
           <div class="channel-card card border-0 shadow-sm h-100">
             <div class="card-body p-4 text-center">
-              <div class="channel-icon rounded-circle bg-primary bg-opacity-10 p-3 mb-4 mx-auto">
-                <i class="bi bi-question-circle display-4 text-primary"></i>
+              <div class="channel-icon rounded-circle bg-info bg-opacity-10 p-3 mb-4 mx-auto">
+                <i class="bi bi-question-circle display-4 text-info"></i>
               </div>
               <h4 class="fw-bold mb-3">Centre d'aide</h4>
               <p class="text-muted mb-3">
-                Trouvez des réponses rapides dans notre base de connaissances
+                FAQ et guides pour utiliser YobMaSen
               </p>
               <div class="mt-3">
-                <span class="badge bg-light text-dark">500+ articles</span>
+                <span class="badge bg-light text-dark">50+ articles</span>
               </div>
-              <button class="btn btn-outline-primary w-100 mt-3" routerLink="/faq">
-                <i class="bi bi-search me-2"></i>Visiter le centre d'aide
+              <button class="btn btn-outline-info w-100 mt-3" routerLink="/faq">
+                <i class="bi bi-search me-2"></i>Consulter les FAQ
               </button>
             </div>
           </div>
@@ -276,7 +273,7 @@
                         class="form-control" 
                         id="phone"
                         formControlName="phone"
-                        placeholder="+33 1 23 45 67 89"
+                        placeholder="+221 77 123 45 67"
                         [class.is-invalid]="submitted && f['phone'].errors"
                       >
                       @if (submitted && f['phone'].errors) {
@@ -291,14 +288,39 @@
                 </div>
 
                 <div class="mb-4">
-                  <label for="company" class="form-label fw-medium">Entreprise (optionnel)</label>
+                  <label for="city" class="form-label fw-medium">Ville (optionnel)</label>
                   <input 
                     type="text" 
                     class="form-control" 
-                    id="company"
-                    formControlName="company"
-                    placeholder="Nom de votre entreprise"
+                    id="city"
+                    formControlName="city"
+                    placeholder="Votre ville de résidence"
                   >
+                </div>
+
+                <div class="mb-4">
+                  <label for="userType" class="form-label fw-medium">Vous êtes *</label>
+                  <select 
+                    class="form-select" 
+                    id="userType"
+                    formControlName="userType"
+                    [class.is-invalid]="submitted && f['userType'].errors"
+                  >
+                    <option value="">Sélectionnez votre profil</option>
+                    <option value="member">Membre de la communauté</option>
+                    <option value="community_admin">Administrateur de communauté</option>
+                    <option value="service_provider">Prestataire de service</option>
+                    <option value="association">Association/Organisation</option>
+                    <option value="visitor">Visiteur</option>
+                    <option value="other">Autre</option>
+                  </select>
+                  @if (submitted && f['userType'].errors) {
+                    <div class="invalid-feedback">
+                      @if (f['userType'].errors['required']) {
+                        <div>Veuillez sélectionner votre profil</div>
+                      }
+                    </div>
+                  }
                 </div>
 
                 <div class="mb-4">
@@ -311,9 +333,11 @@
                   >
                     <option value="">Sélectionnez un sujet</option>
                     <option value="support">Support technique</option>
-                    <option value="sales">Demande commerciale</option>
-                    <option value="billing">Facturation & Paiements</option>
+                    <option value="community">Création/gestion communauté</option>
+                    <option value="announcement">Publication d'annonces</option>
+                    <option value="security">Problème de sécurité</option>
                     <option value="partnership">Partenariat</option>
+                    <option value="suggestion">Suggestion d'amélioration</option>
                     <option value="other">Autre</option>
                   </select>
                   @if (submitted && f['subject'].errors) {
@@ -350,33 +374,6 @@
                   </div>
                 </div>
 
-                <!-- Priorité -->
-                <div class="mb-4">
-                  <label class="form-label fw-medium">Priorité</label>
-                  <div class="priority-selector">
-                    @for (priority of priorities; track priority.value) {
-                      <div class="priority-option">
-                        <input 
-                          type="radio" 
-                          [id]="'priority-' + priority.value"
-                          name="priority"
-                          [value]="priority.value"
-                          formControlName="priority"
-                          class="priority-input"
-                        >
-                        <label 
-                          [for]="'priority-' + priority.value"
-                          class="priority-label"
-                          [class.selected]="f['priority'].value === priority.value"
-                        >
-                          <i [class]="priority.icon + ' me-2'"></i>
-                          {{ priority.label }}
-                        </label>
-                      </div>
-                    }
-                  </div>
-                </div>
-
                 <!-- Pièces jointes -->
                 <div class="mb-4">
                   <label class="form-label fw-medium">Pièces jointes (optionnel)</label>
@@ -388,12 +385,16 @@
                       multiple
                       (change)="onFileSelected($event)"
                       #fileInput
+                      accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
                     >
                     <label for="attachments" class="file-label">
                       <i class="bi bi-paperclip me-2"></i>
                       Choisir des fichiers
                     </label>
                   </div>
+                  <p class="form-text text-muted small mt-1">
+                    Formats acceptés : JPG, PNG, PDF, DOC (max 5MB par fichier)
+                  </p>
                   @if (selectedFiles.length > 0) {
                     <div class="file-list mt-3">
                       <p class="small text-muted mb-2">Fichiers sélectionnés :</p>
@@ -427,7 +428,7 @@
                       formControlName="newsletter"
                     >
                     <label class="form-check-label" for="newsletter">
-                      Je souhaite recevoir les newsletters et offres spéciales de Planium
+                      Je souhaite recevoir les actualités de la communauté YobMaSen
                     </label>
                   </div>
                   <div class="form-check">
@@ -478,31 +479,38 @@
       <div class="row">
         <div class="col-lg-10 mx-auto">
           <div class="row g-4">
-            <!-- Adresse -->
+            <!-- Sénégal -->
             <div class="col-md-4">
               <div class="contact-info-card text-center p-4">
                 <div class="info-icon mb-3">
-                  <i class="bi bi-geo-alt display-4 text-primary"></i>
+                  <i class="bi bi-flag display-4 text-success"></i>
                 </div>
-                <h4 class="fw-bold mb-3">Adresse</h4>
+                <h4 class="fw-bold mb-3">Sénégal</h4>
                 <address class="text-muted">
-                  Planium SAS<br>
-                  123 Avenue des Champs-Élysées<br>
-                  75008 Paris, France
+                  YobMaSen Sénégal<br>
+                  Sacré Cœur 3, Villa 123<br>
+                  Dakar, Sénégal
                 </address>
-                <button class="btn btn-outline-primary mt-3" (click)="openGoogleMaps()">
-                  <i class="bi bi-map me-2"></i>Voir sur la carte
-                </button>
+                <div class="contact-info">
+                  <p class="mb-1">
+                    <i class="bi bi-telephone me-2"></i>
+                    <a href="tel:+212619336478" class="text-decoration-none">+212 6 19 33 64 78</a>
+                  </p>
+                  <p class="mb-0">
+                    <i class="bi bi-whatsapp me-2"></i>
+                    <a href="https://wa.me/212619336478" class="text-decoration-none">+212 6 19 33 64 78</a>
+                  </p>
+                </div>
               </div>
             </div>
 
-            <!-- Heures d'ouverture -->
+            <!-- France -->
             <div class="col-md-4">
               <div class="contact-info-card text-center p-4">
                 <div class="info-icon mb-3">
-                  <i class="bi bi-clock display-4 text-primary"></i>
+                  <i class="bi bi-globe-europe-africa display-4 text-primary"></i>
                 </div>
-                <h4 class="fw-bold mb-3">Heures d'ouverture</h4>
+                <h4 class="fw-bold mb-3">Support International</h4>
                 <div class="opening-hours">
                   <div class="d-flex justify-content-between mb-2">
                     <span>Lundi - Vendredi</span>
@@ -512,14 +520,17 @@
                     <span>Samedi</span>
                     <span class="fw-medium">10h - 16h</span>
                   </div>
-                  <div class="d-flex justify-content-between">
-                    <span>Dimanche</span>
-                    <span class="fw-medium text-muted">Fermé</span>
-                  </div>
                 </div>
-                <p class="small text-muted mt-3">
-                  * Support 24/7 disponible via chat et email
-                </p>
+                <div class="contact-info mt-3">
+                  <p class="mb-1">
+                    <i class="bi bi-envelope me-2"></i>
+                    <a href="mailto:support@yobmasen.com" class="text-decoration-none">support@yobmasen.com</a>
+                  </p>
+                  <p class="mb-0">
+                    <i class="bi bi-whatsapp me-2"></i>
+                    <a href="https://wa.me/212619336478" class="text-decoration-none">+212 6 19 33 64 78</a>
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -527,29 +538,29 @@
             <div class="col-md-4">
               <div class="contact-info-card text-center p-4">
                 <div class="info-icon mb-3">
-                  <i class="bi bi-share display-4 text-primary"></i>
+                  <i class="bi bi-people display-4 text-warning"></i>
                 </div>
-                <h4 class="fw-bold mb-3">Suivez-nous</h4>
+                <h4 class="fw-bold mb-3">Communauté en ligne</h4>
                 <p class="text-muted mb-4">
-                  Restez connecté avec les dernières actualités et astuces
+                  Rejoignez nos groupes communautaires
                 </p>
-                <div class="social-links d-flex justify-content-center gap-3">
-                  <a href="#" class="social-link" (click)="shareOnSocial('twitter')">
-                    <i class="bi bi-twitter"></i>
-                  </a>
-                  <a href="#" class="social-link" (click)="shareOnSocial('linkedin')">
-                    <i class="bi bi-linkedin"></i>
-                  </a>
-                  <a href="#" class="social-link" (click)="shareOnSocial('facebook')">
+                <div class="social-links d-flex justify-content-center gap-3 mb-3">
+                  <a href="#" class="social-link facebook" (click)="shareOnSocial('facebook')">
                     <i class="bi bi-facebook"></i>
                   </a>
-                  <a href="#" class="social-link" (click)="shareOnSocial('instagram')">
+                  <a href="#" class="social-link whatsapp" (click)="openWhatsAppGroup()">
+                    <i class="bi bi-whatsapp"></i>
+                  </a>
+                  <a href="#" class="social-link instagram" (click)="shareOnSocial('instagram')">
                     <i class="bi bi-instagram"></i>
                   </a>
+                  <a href="#" class="social-link telegram" (click)="shareOnSocial('telegram')">
+                    <i class="bi bi-telegram"></i>
+                  </a>
                 </div>
-                <p class="small text-muted mt-4">
-                  <i class="bi bi-rss me-1"></i>
-                  <a href="#" class="text-decoration-none">Lire notre blog</a>
+                <p class="small text-muted mt-3">
+                  <i class="bi bi-people-fill me-1"></i>
+                  <a href="/communities" class="text-decoration-none">Rejoindre une communauté locale</a>
                 </p>
               </div>
             </div>
@@ -564,36 +575,27 @@
     <div class="container py-5">
       <div class="row justify-content-center">
         <div class="col-lg-8 text-center">
-          <h2 class="display-5 fw-bold mb-4">Besoin d'une réponse immédiate ?</h2>
+          <h2 class="display-5 fw-bold mb-4">Besoin d'aide immédiate ?</h2>
           <p class="lead mb-4">
-            Notre chat en direct est disponible 24h/24. Connectez-vous avec un agent dès maintenant.
+            Notre communauté est active et prête à vous aider. Posez votre question sur le forum ou contactez-nous directement.
           </p>
           <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
-            <button class="btn btn-light btn-lg px-5 py-3" (click)="openLiveChat()">
-              <i class="bi bi-chat-left-text me-2"></i>
-              Démarrer le chat
+            <button class="btn btn-light btn-lg px-5 py-3" (click)="openWhatsApp()">
+              <i class="bi bi-whatsapp me-2"></i>
+              WhatsApp direct
             </button>
-            <a href="tel:+33123456789" class="btn btn-outline-light btn-lg px-5 py-3">
-              <i class="bi bi-telephone-outbound me-2"></i>
-              Appeler le support
+            <a routerLink="/forum" class="btn btn-outline-light btn-lg px-5 py-3">
+              <i class="bi bi-chat-left-dots me-2"></i>
+              Forum communauté
             </a>
           </div>
           <div class="row mt-5 pt-4 border-top border-white border-opacity-25">
             <div class="col-md-4">
               <div class="d-flex align-items-center justify-content-center mb-3">
-                <i class="bi bi-check-circle fs-1 me-3"></i>
+                <i class="bi bi-people-fill fs-1 me-3"></i>
                 <div class="text-start">
-                  <p class="mb-0 fw-medium">Réponse garantie</p>
-                  <p class="small opacity-75 mb-0">Sous 1 heure</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="d-flex align-items-center justify-content-center mb-3">
-                <i class="bi bi-person-check fs-1 me-3"></i>
-                <div class="text-start">
-                  <p class="mb-0 fw-medium">Experts certifiés</p>
-                  <p class="small opacity-75 mb-0">Support qualifié</p>
+                  <p class="mb-0 fw-medium">Communauté active</p>
+                  <p class="small opacity-75 mb-0">12,000+ membres</p>
                 </div>
               </div>
             </div>
@@ -601,8 +603,17 @@
               <div class="d-flex align-items-center justify-content-center mb-3">
                 <i class="bi bi-shield-check fs-1 me-3"></i>
                 <div class="text-start">
-                  <p class="mb-0 fw-medium">Confidentialité</p>
-                  <p class="small opacity-75 mb-0">Données sécurisées</p>
+                  <p class="mb-0 fw-medium">Sécurité garantie</p>
+                  <p class="small opacity-75 mb-0">Profils vérifiés</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-lightning-charge fs-1 me-3"></i>
+                <div class="text-start">
+                  <p class="mb-0 fw-medium">Réponse rapide</p>
+                  <p class="small opacity-75 mb-0">Support réactif</p>
                 </div>
               </div>
             </div>

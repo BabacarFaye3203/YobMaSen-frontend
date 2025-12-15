@@ -70,7 +70,7 @@ export class DemandeDemo implements OnInit {
       ]],
       discoveryMethod: ['', [Validators.required]],
       familyName: [''],
-      ice: [''],
+      streetNumber: [''],
       // Adresse
       street: ['', [Validators.required]],
       postalCode: ['', [
@@ -110,7 +110,7 @@ export class DemandeDemo implements OnInit {
   }
 
   // Soumettre l'étape 1
-  onStepOneSubmit(): void {
+  onSubmit(): void {
     this.stepOneSubmitted = true;
     this.errorMessage = '';
 
@@ -137,115 +137,86 @@ export class DemandeDemo implements OnInit {
       phoneNumber: formData.phoneNumber,
       discoveryMethod: formData.discoveryMethod,
       familyName: formData.familyName,
-      ice: formData.ice,
       email: formData.email,
       password: formData.password,
       address: {
         street: formData.street,
-        postalCode: formData.postalCode,
+        streetNumber: formData.streetNumber,
+        zipCode: formData.postalCode,
         city: formData.city,
         country: formData.country
       }
     };
 
-    // Simuler l'appel API pour l'étape 1
-    setTimeout(() => {
-      // En production, utilisez:
-      // this.authService.registerStepOne(signupData).subscribe({
-      //   next: (response) => {
-      //     this.confirmationUuid = response.uuid;
-      //     this.userEmail = signupData.email;
-      //     this.userName = `${signupData.firstname} ${signupData.lastname}`;
-      //     this.currentStep = 2;
-      //     this.loading = false;
-      //   },
-      //   error: (error) => {
-      //     this.errorMessage = error.message || 'Erreur lors de l\'inscription';
-      //     this.loading = false;
-      //   }
-      // });
-
-      // Simulation de succès
-      this.confirmationUuid = this.generateUuid();
-      this.userEmail = signupData.email;
-      this.userName = `${signupData.firstname} ${signupData.lastname}`;
-      this.currentStep = 2;
-      this.loading = false;
-
-      // Simuler l'envoi d'email de confirmation
-      console.log('Email de confirmation envoyé à:', this.userEmail);
-      console.log('UUID de confirmation:', this.confirmationUuid);
-    }, 2000);
-  }
-
-  // Renvoyer l'email de confirmation
-  resendConfirmationEmail(): void {
-    this.loading = true;
+    // Dans onSubmit(), remplacez la partie suivante :
+this.authService.register(signupData).subscribe({
+  next: (response) => {
+    console.log('✅ Succès:', response);
+    this.loading = false;
     
-    setTimeout(() => {
-      // Simulation d'envoi d'email
-      console.log('Email de confirmation renvoyé à:', this.userEmail);
-      
-      // Afficher un message de succès
-      this.errorMessage = '';
-      alert('Email de confirmation renvoyé avec succès !');
-      this.loading = false;
-    }, 1000);
-  }
-
-  // Changer d'email
-  changeEmail(): void {
-    this.currentStep = 1;
+    // Option 1: Redirection immédiate
+    const successMessage = 'Inscription réussie ! Redirection vers la connexion...';
+    alert(successMessage); 
+    
+    // Vérifiez que le router fonctionne
+    this.router.navigate(['/login']).then(navigated => {
+      if (!navigated) {
+        console.error('Échec de la navigation');
+        // Fallback : recharger la page
+        window.location.href = '/login';
+      }
+    });
+    
+  },
+  error: (error) => {
+    this.errorMessage = error.message || 'Erreur lors de l\'inscription';
+    this.loading = false;
+    
+    // Réinitialiser le flag de soumission pour permettre de réessayer
     this.stepOneSubmitted = false;
     
-    // Pré-remplir l'email actuel
-    this.f1['email'].setValue(this.userEmail);
+    // Faire défiler vers le haut pour voir l'erreur
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
   }
 
-  // Retour à l'étape 1
-  goToStepOne(): void {
-    this.currentStep = 1;
-  }
 
-  // Soumettre l'étape 2 (confirmation)
-  confirmRegistration(): void {
-    // En production, vous pourriez avoir un champ pour entrer un code de confirmation
-    // ou simplement attendre que l'utilisateur clique sur le lien dans l'email
+  // // Soumettre l'étape 2 (confirmation)
+  // confirmRegistration(): void {
+  //   // En production, vous pourriez avoir un champ pour entrer un code de confirmation
+  //   // ou simplement attendre que l'utilisateur clique sur le lien dans l'email
     
-    const confirmationData = {
-      uuid: this.confirmationUuid
-    };
+  //   const confirmationData = {
+  //     uuid: this.confirmationUuid
+  //   };
 
-    // Simuler la confirmation
-    this.loading = true;
+  //   // Simuler la confirmation
+  //   this.loading = true;
     
-    setTimeout(() => {
-      // En production, utilisez:
-      // this.authService.registerStepTwo(confirmationData).subscribe({
-      //   next: () => {
-      //     this.router.navigate(['/dashboard']);
-      //   },
-      //   error: (error) => {
-      //     this.errorMessage = error.message || 'Erreur lors de la confirmation';
-      //     this.loading = false;
-      //   }
-      // });
+  //   setTimeout(() => {
+    
+  //     this.authService.registerStepTwo(confirmationData).subscribe({
+  //       next: () => {
+  //         this.router.navigate(['/dashboard']);
+  //       },
+  //       error: (error) => {
+  //         this.errorMessage = error.message || 'Erreur lors de la confirmation';
+  //         this.loading = false;
+  //       }
+  //     });
 
-      // Simulation de succès
-      const mockToken = 'mock-jwt-token-' + Date.now();
-      this.authService.setToken(mockToken);
-      this.router.navigate(['/dashboard']);
-    }, 1500);
-  }
+  //   }, 1500);
+  // }
 
-  // Générer un UUID de simulation
-  private generateUuid(): string {
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-      const r = Math.random() * 16 | 0;
-      const v = c === 'x' ? r : (r & 0x3 | 0x8);
-      return v.toString(16);
-    });
-  }
+  // // Générer un UUID de simulation
+  // private generateUuid(): string {
+  //   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+  //     const r = Math.random() * 16 | 0;
+  //     const v = c === 'x' ? r : (r & 0x3 | 0x8);
+  //     return v.toString(16);
+  //   });
+  // }
 
   // Formater le numéro de téléphone
   formatPhoneNumber(event: any): void {
@@ -273,5 +244,5 @@ export class DemandeDemo implements OnInit {
     }
     
     this.f1['postalCode'].setValue(value, { emitEvent: false });
-  }
+  } 
 }

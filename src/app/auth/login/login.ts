@@ -1,14 +1,15 @@
-// login.component.ts
+// login.component.ts - VERSION DEBUG
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth/auth-service';
 import { CommonModule } from '@angular/common';
-
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule,CommonModule],
+  standalone: true,
+  imports: [ReactiveFormsModule, CommonModule, RouterLink],
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })
@@ -22,122 +23,86 @@ export class Login implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private http: HttpClient // Ajouté pour debug
   ) {
     this.loginForm = this.formBuilder.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      email: ['', [Validators.required, Validators.email]], 
+      password: ['', [Validators.required, Validators.minLength(6)]], 
       remember: [false]
     });
   }
 
   ngOnInit(): void {
-    // Vérifier si l'utilisateur est déjà connecté
-    if (this.authService.isLoggedIn()) {
-      this.router.navigate(['/dashboard']);
-    }
-
-    // Récupérer l'email sauvegardé si "Se souvenir de moi" était coché
-    const savedEmail = localStorage.getItem('rememberedEmail');
-    if (savedEmail) {
-      this.loginForm.patchValue({
-        email: savedEmail,
-        remember: true
-      });
-    }
+    console.log('🔧 Component login initialisé');
   }
 
-  // Getter pour accéder facilement aux contrôles du formulaire
   get f() {
     return this.loginForm.controls;
   }
 
-  // Basculer la visibilité du mot de passe
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
 
-  // Soumettre le formulaire
+  // **MÉTHODE TEST DIRECTE AVEC HTTP CLIENT**
+  testDirectLogin(): void {
+    console.log(' Test direct de connexion...');
+    
+    const loginData = {
+      email: this.loginForm.value.email,
+      password: this.loginForm.value.password
+    };
+    
+    // Appel DIRECT sans le service
+    this.http.post('http://localhost:8080/api/v1/auth/login', loginData)
+      .subscribe({
+        next: (response) => {
+          console.log('✅ Test réussi! Réponse:', response);
+          alert('Connexion réussie! Vérifiez la console.');
+        },
+        error: (error) => {
+          console.error('❌ Test échoué:', error);
+          alert('Échec: ' + (error.error?.message || error.message));
+        }
+      });
+  }
+
   onSubmit(): void {
     this.submitted = true;
     this.errorMessage = '';
 
-    // Arrêter si le formulaire est invalide
     if (this.loginForm.invalid) {
+      console.log('❌ Formulaire invalide');
       return;
     }
 
     this.loading = true;
+    console.log('🔄 Début de la connexion...');
 
-    // Sauvegarder l'email si "Se souvenir de moi" est coché
-    if (this.loginForm.value.remember) {
-      localStorage.setItem('rememberedEmail', this.loginForm.value.email);
-    } else {
-      localStorage.removeItem('rememberedEmail');
-    }
+    // **TEST : Affichez ce qui va être envoyé**
+    console.log(' Données à envoyer:', this.loginForm.value);
+    console.log(' URL cible:', 'http://localhost:8080/api/v1/auth/login');
 
-    // Simuler l'appel API
-    setTimeout(() => {
-      // En production, utilisez:
-      // this.authService.login(this.loginForm.value.email, this.loginForm.value.password)
-      //   .subscribe({
-      //     next: () => {
-      //       this.router.navigate(['/dashboard']);
-      //     },
-      //     error: (error) => {
-      //       this.errorMessage = error.message || 'Erreur de connexion';
-      //       this.loading = false;
-      //     }
-      //   });
-
-      // Simulation de connexion réussie
-      const mockUsers = [
-        { email: 'admin@planium.com', password: 'admin123' },
-        { email: 'demo@planium.com', password: 'demo123' }
-      ];
-
-      const user = mockUsers.find(u => 
-        u.email === this.loginForm.value.email && 
-        u.password === this.loginForm.value.password
-      );
-
-      if (user) {
-        // Simuler la création d'un token
-        const mockToken = 'mock-jwt-token-' + Date.now();
-        this.authService.setToken(mockToken);
-        this.router.navigate(['/dashboard']);
-      } else {
-        this.errorMessage = 'Email ou mot de passe incorrect';
-        this.loading = false;
-      }
-    }, 1500);
-  }
-
-  // Connexion avec Google
-  loginWithGoogle(): void {
-    this.loading = true;
-    this.errorMessage = '';
-    
-    // Simuler l'authentification Google
-    setTimeout(() => {
-      console.log('Connexion Google en cours...');
-      // En production, intégrez avec Firebase ou OAuth
-      this.loading = false;
-      this.errorMessage = 'Intégration Google à implémenter';
-    }, 1000);
-  }
-
-  // Connexion avec Microsoft
-  loginWithMicrosoft(): void {
-    this.loading = true;
-    this.errorMessage = '';
-    
-    // Simuler l'authentification Microsoft
-    setTimeout(() => {
-      console.log('Connexion Microsoft en cours...');
-      // En production, intégrez avec Microsoft OAuth
-      this.loading = false;
-      this.errorMessage = 'Intégration Microsoft à implémenter';
-    }, 1000);
+    // Essayez d'abord avec le service
+    this.authService.login(this.loginForm.value.email, this.loginForm.value.password)
+      .subscribe({
+        next: (response) => {
+          console.log(' Succès via AuthService:', response);
+          this.loading = false;
+          this.router.navigate(['/dashboard']);
+        },
+        error: (error) => {
+          console.error(' Erreur via AuthService:', error);
+          console.error('Détails:', error.status, error.message);
+          this.loading = false;
+          this.errorMessage = error.message || 'Erreur inconnue';
+          
+          // Si échec, essayez la méthode directe
+          setTimeout(() => {
+            this.testDirectLogin();
+          }, 1000);
+        }
+      });
   }
 }

@@ -8,6 +8,7 @@ import { Faq } from './website/faq/faq';
 import { Dashboard } from './dashbord/dashboard';
 import { DemandeDemo } from './auth/demande-demo/demande-demo';
 import { ForgotPassword } from './auth/forgot-password/forgot-password';
+import { AuthGuard } from './core/auth-gard-guard';
 
 export const routes: Routes = [
    {
@@ -50,5 +51,12 @@ export const routes: Routes = [
     title: 'Planium | fotgot-password',
     path: 'forgot-password',
     component: ForgotPassword
+  },
+  
+  {
+    title: 'Planium | dashboard',
+    path: 'dashboard',
+    component: Dashboard,
+    canActivate: [AuthGuard] // Ajoutez vos guards ici si nécessaire
   }
 ];
