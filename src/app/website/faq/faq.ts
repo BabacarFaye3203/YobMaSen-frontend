@@ -35,7 +35,7 @@ export class Faq implements OnInit {
   searchQuery = '';
   activeCategory = 'all';
   helpfulCount = 0;
-  communityCount = 156; // Nombre de communautés actives
+  communityCount = 156; // Nombre de Prestataire actives
   
   categories: Category[] = [
     {
@@ -46,9 +46,9 @@ export class Faq implements OnInit {
     },
     {
       id: 'communautes',
-      name: 'Communautés',
+      name: 'Prestataire',
       icon: 'bi bi-people-fill',
-      description: 'Création, gestion et adhésion aux communautés'
+      description: 'Création, gestion et adhésion aux Prestataire'
     },
     {
       id: 'annonces',
@@ -79,24 +79,24 @@ export class Faq implements OnInit {
   faqs: FAQ[] = [
     {
       id: 1,
-      question: 'Comment créer une communauté sur YobMaSen ?',
-      answer: 'Pour créer une communauté :<br>1. Connectez-vous à votre compte<br>2. Allez dans "Mes Communautés"<br>3. Cliquez sur "Créer une communauté"<br>4. Remplissez les informations : nom, description, ville, type de communauté<br>5. Choisissez un plan (gratuit ou premium)<br>6. Validez la création<br><br>Votre communauté sera visible après validation par nos modérateurs (sous 24h).',
-      shortAnswer: 'Via votre compte, section "Mes Communautés", en choisissant un plan adapté.',
-      category: 'Communautés',
+      question: 'Comment créer une Prestataire sur YobMaSen ?',
+      answer: 'Pour créer une Prestataire :<br>1. Connectez-vous à votre compte<br>2. Allez dans "Mes Prestataire"<br>3. Cliquez sur "Créer une Prestataire"<br>4. Remplissez les informations : nom, description, ville, type de Prestataire<br>5. Choisissez un plan (gratuit ou premium)<br>6. Validez la création<br><br>Votre Prestataire sera visible après validation par nos modérateurs (sous 24h).',
+      shortAnswer: 'Via votre compte, section "Mes Prestataire", en choisissant un plan adapté.',
+      category: 'Prestataire',
       categoryId: 'communautes',
-      tags: ['création', 'communauté', 'modération'],
+      tags: ['création', 'Prestataire', 'modération'],
       views: 1245,
       helpful: 89,
       unhelpful: 3,
       related: [
-        { label: 'Guide création communauté', url: '/guides/communautes' },
-        { label: 'Tarifs communautés', url: '/pricing' }
+        { label: 'Guide création Prestataire', url: '/guides/communautes' },
+        { label: 'Tarifs Prestataire', url: '/pricing' }
       ]
     },
     {
       id: 2,
       question: 'Comment publier une annonce de service ?',
-      answer: 'Pour publier une annonce :<br>1. Connectez-vous<br>2. Cliquez sur "Publier une annonce"<br>3. Sélectionnez la catégorie (transfert, transport, vente, etc.)<br>4. Remplissez les détails du service<br>5. Définissez la visibilité (publique ou communauté uniquement)<br>6. Ajoutez des photos si nécessaire<br>7. Publiez<br><br>Les annonces sont gratuites pour les membres, avec des options de mise en avant disponibles.',
+      answer: 'Pour publier une annonce :<br>1. Connectez-vous<br>2. Cliquez sur "Publier une annonce"<br>3. Sélectionnez la catégorie (transfert, transport, vente, etc.)<br>4. Remplissez les détails du service<br>5. Définissez la visibilité (publique ou Prestataire uniquement)<br>6. Ajoutez des photos si nécessaire<br>7. Publiez<br><br>Les annonces sont gratuites pour les membres, avec des options de mise en avant disponibles.',
       shortAnswer: 'Connectez-vous et utilisez le bouton "Publier une annonce" en choisissant la catégorie appropriée.',
       category: 'Annonces & Services',
       categoryId: 'annonces',
@@ -119,9 +119,9 @@ export class Faq implements OnInit {
     },
     {
       id: 4,
-      question: 'Quelle est la différence entre membre gratuit et communauté premium ?',
-      answer: '<strong>Membre Gratuit :</strong><br>• Consultation des annonces<br>• Jusqu\'à 3 communautés<br>• 2 annonces mensuelles<br>• Contact basique<br><br><strong>Communauté Premium (9,99€/mois) :</strong><br>• Création de communauté<br>• Jusqu\'à 500 membres<br>• Annonces illimitées<br>• Modération avancée<br>• Fil d\'actualités<br>• Statistiques de base<br><br><strong>Pro (19,99€/mois) :</strong><br>• Tous les avantages +<br>• Mise en avant des annonces<br>• Membres illimités<br>• Badge "Vérifié"<br>• Statistiques détaillées',
-      shortAnswer: 'Gratuit : consultation limitée. Premium : création communauté avec outils de gestion. Pro : avantages étendus.',
+      question: 'Quelle est la différence entre membre gratuit et Prestataire premium ?',
+      answer: '<strong>Membre Gratuit :</strong><br>• Consultation des annonces<br>• Jusqu\'à 3 Prestataire<br>• 2 annonces mensuelles<br>• Contact basique<br><br><strong>Prestataire Premium (9,99€/mois) :</strong><br>• Création de Prestataire<br>• Jusqu\'à 500 membres<br>• Annonces illimitées<br>• Modération avancée<br>• Fil d\'actualités<br>• Statistiques de base<br><br><strong>Pro (19,99€/mois) :</strong><br>• Tous les avantages +<br>• Mise en avant des annonces<br>• Membres illimités<br>• Badge "Vérifié"<br>• Statistiques détaillées',
+      shortAnswer: 'Gratuit : consultation limitée. Premium : création Prestataire avec outils de gestion. Pro : avantages étendus.',
       category: 'Abonnements & Paiements',
       categoryId: 'paiement',
       tags: ['tarifs', 'abonnement', 'comparaison'],
@@ -144,8 +144,8 @@ export class Faq implements OnInit {
     {
       id: 6,
       question: 'Comment trouver des services près de chez moi ?',
-      answer: 'Plusieurs méthodes de recherche :<br><br><strong>Recherche géolocalisée :</strong><br>• Activez la géolocalisation<br>• Les annonces proches s\'affichent automatiquement<br><br><strong>Recherche par ville :</strong><br>• Utilisez le filtre "Ville"<br>• Sélectionnez votre ville ou celle recherchée<br><br><strong>Recherche par communauté :</strong><br>• Rejoignez une communauté locale<br>• Consultez les annonces de ses membres<br><br>Vous pouvez aussi utiliser les mots-clés et catégories.',
-      shortAnswer: 'Géolocalisation, filtres par ville/communauté, ou recherche par mots-clés.',
+      answer: 'Plusieurs méthodes de recherche :<br><br><strong>Recherche géolocalisée :</strong><br>• Activez la géolocalisation<br>• Les annonces proches s\'affichent automatiquement<br><br><strong>Recherche par ville :</strong><br>• Utilisez le filtre "Ville"<br>• Sélectionnez votre ville ou celle recherchée<br><br><strong>Recherche par Prestataire :</strong><br>• Rejoignez une Prestataire locale<br>• Consultez les annonces de ses membres<br><br>Vous pouvez aussi utiliser les mots-clés et catégories.',
+      shortAnswer: 'Géolocalisation, filtres par ville/Prestataire, ou recherche par mots-clés.',
       category: 'Annonces & Services',
       categoryId: 'annonces',
       tags: ['recherche', 'géolocalisation', 'filtres'],
@@ -180,7 +180,7 @@ export class Faq implements OnInit {
     {
       id: 9,
       question: 'Quels modes de paiement sont acceptés ?',
-      answer: 'Pour les abonnements communautés :<br>• Carte bancaire (Visa, Mastercard)<br>• PayPal<br>• Orange Money (Sénégal)<br>• Wave (Sénégal)<br>• Carte rechargeable prépayée<br><br><strong>Pour les services entre membres :</strong><br>Nous ne gérons pas directement les paiements entre membres. Nous recommandons :<br>• Paiement en main propre<br>• Services de transfert d\'argent fiables<br>• Éviter les virements à l\'avance à des inconnus<br><br>Consultez nos conseils de sécurité.',
+      answer: 'Pour les abonnements Prestataire :<br>• Carte bancaire (Visa, Mastercard)<br>• PayPal<br>• Orange Money (Sénégal)<br>• Wave (Sénégal)<br>• Carte rechargeable prépayée<br><br><strong>Pour les services entre membres :</strong><br>Nous ne gérons pas directement les paiements entre membres. Nous recommandons :<br>• Paiement en main propre<br>• Services de transfert d\'argent fiables<br>• Éviter les virements à l\'avance à des inconnus<br><br>Consultez nos conseils de sécurité.',
       shortAnswer: 'Abonnements : cartes, PayPal, mobile money. Services entre membres : recommandations de sécurité.',
       category: 'Abonnements & Paiements',
       categoryId: 'paiement',
@@ -192,7 +192,7 @@ export class Faq implements OnInit {
     {
       id: 10,
       question: 'Comment supprimer mon compte ?',
-      answer: 'Pour supprimer votre compte :<br>1. Connectez-vous<br>2. Allez dans "Paramètres du compte"<br>3. Descendez jusqu\'à "Supprimer le compte"<br>4. Confirmez votre mot de passe<br>5. Lisez les conséquences<br>6. Confirmez la suppression<br><br><strong>Conséquences :</strong><br>• Toutes vos données seront supprimées<br>• Vos annonces seront retirées<br>• Vous serez retiré des communautés<br>• L\'action est irréversible<br><br>Vous pouvez aussi désactiver temporairement votre compte.',
+      answer: 'Pour supprimer votre compte :<br>1. Connectez-vous<br>2. Allez dans "Paramètres du compte"<br>3. Descendez jusqu\'à "Supprimer le compte"<br>4. Confirmez votre mot de passe<br>5. Lisez les conséquences<br>6. Confirmez la suppression<br><br><strong>Conséquences :</strong><br>• Toutes vos données seront supprimées<br>• Vos annonces seront retirées<br>• Vous serez retiré des Prestataire<br>• L\'action est irréversible<br><br>Vous pouvez aussi désactiver temporairement votre compte.',
       shortAnswer: 'Dans "Paramètres du compte", section "Supprimer le compte" (irréversible).',
       category: 'Inscription & Compte',
       categoryId: 'inscription',

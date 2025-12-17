@@ -10,15 +10,38 @@
             <span class="text-primary">YobMaSen</span> : Votre communauté de services en ligne
           </h1>
           <p class="lead mb-4">
-            La plateforme qui connecte les Sénégalais et Marocains du monde entier. Trouvez des services de confiance, rejoignez des communautés locales et facilitez votre quotidien où que vous soyez.
+            La plateforme qui connecte les Sénégalais et Marocains du monde entier. Trouvez des services de confiance, rejoignez des Prestataires locales et facilitez votre quotidien où que vous soyez.
           </p>
           <div class="d-flex flex-wrap gap-3">
             <a href="#pricing" class="btn btn-primary btn-lg px-4 py-3">
               Rejoindre la communauté <i class="bi bi-arrow-right ms-2"></i>
             </a>
-            <a href="#features" class="btn btn-outline-primary btn-lg px-4 py-3">
-              <i class="bi bi-play-circle me-2"></i> Voir la démo
+            <!-- Version avec gradient et animation -->
+            <a routerLink="/annonces" 
+              class="btn btn-explore-gradient btn-lg px-5 py-3 position-relative overflow-hidden">
+              
+              <!-- Effet de fond animé -->
+              <span class="position-absolute top-0 start-0 w-100 h-100 bg-gradient"></span>
+              
+              <!-- Contenu du bouton -->
+              <span class="position-relative z-2 d-flex align-items-center">
+                <i class="bi bi-megaphone-fill me-3 fs-4"></i>
+                <div class="text-start">
+                  <div class="fw-bold fs-5">Découvrir les annonces</div>
+                  <small class="opacity-75">Services de confiance près de chez vous</small>
+                </div>
+                <i class="bi bi-arrow-right-circle ms-3 fs-4"></i>
+              </span>
+              
+              <!-- Badge animé -->
+              <span class="position-absolute top-0 end-0 translate-middle-y me-2 badge bg-light text-success shadow-sm pulse-badge">
+                <i class="bi bi-lightning-fill me-1"></i>Nouveau
+              </span>
             </a>
+            <!-- <a href="#features" class="btn btn-outline-primary btn-lg px-4 py-3">
+              <i class="bi bi-play-circle me-2"></i> Voir la démo
+            </a> -->
+            
           </div>
           <div class="mt-4">
             <p class="text-muted small">
@@ -52,7 +75,7 @@
                   </div>
                   <div class="col-4">
                     <div class="stat-card p-3 rounded bg-light">
-                      <p class="text-muted small mb-1">Communautés</p>
+                      <p class="text-muted small mb-1">Prestataires</p>
                       <h4 class="fw-bold">156</h4>
                       <span class="badge bg-success">+8.7%</span>
                     </div>
@@ -98,6 +121,75 @@
     </div>
   </section>
 
+  <!-- Section Annonces Spotlight -->
+<section class="annonces-spotlight py-5 mt-4">
+  <div class="container">
+    <div class="card border-0 shadow-lg rounded-3 overflow-hidden">
+      <div class="row g-0">
+        <div class="col-md-6 bg-primary text-white p-5 d-flex flex-column justify-content-center">
+          <h3 class="display-6 fw-bold mb-3">🌍 Services de la diaspora</h3>
+          <p class="lead mb-4">
+            Découvrez <span class="fw-bold">+2,800 annonces actives</span> de transfert, transport, cours, location et bien plus, proposées par notre communauté de confiance.
+          </p>
+          <div class="d-flex align-items-center mb-4">
+            <div class="me-4">
+              <div class="fs-1 fw-bold">24/7</div>
+              <small class="opacity-75">Disponibilité</small>
+            </div>
+            <div class="me-4">
+              <div class="fs-1 fw-bold">98%</div>
+              <small class="opacity-75">Satisfaction</small>
+            </div>
+            <div>
+              <div class="fs-1 fw-bold">156</div>
+              <small class="opacity-75">Prestataires</small>
+            </div>
+          </div>
+          <a routerLink="/annonces" class="btn btn-light btn-lg px-5 align-self-start">
+            <i class="bi bi-rocket-takeoff me-2"></i>
+            Explorer maintenant
+          </a>
+        </div>
+        <div class="col-md-6 bg-light">
+          <div class="p-5 h-100 d-flex flex-column justify-content-center">
+            <h5 class="fw-bold mb-4">🔝 Services les plus recherchés</h5>
+            <div class="service-list">
+              <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white rounded shadow-sm">
+                <div>
+                  <i class="bi bi-cash-coin text-success me-3"></i>
+                  <span class="fw-bold">Transfert d'argent</span>
+                </div>
+                <span class="badge bg-success">142 annonces</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white rounded shadow-sm">
+                <div>
+                  <i class="bi bi-truck text-primary me-3"></i>
+                  <span class="fw-bold">Transport de colis</span>
+                </div>
+                <span class="badge bg-primary">89 annonces</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white rounded shadow-sm">
+                <div>
+                  <i class="bi bi-house text-info me-3"></i>
+                  <span class="fw-bold">Location</span>
+                </div>
+                <span class="badge bg-info">67 annonces</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center p-3 bg-white rounded shadow-sm">
+                <div>
+                  <i class="bi bi-airplane text-warning me-3"></i>
+                  <span class="fw-bold">Voyage GP</span>
+                </div>
+                <span class="badge bg-warning">54 annonces</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
   <!-- Features Section -->
   <section id="features" class="py-5 bg-light">
     <div class="container py-5">
@@ -115,9 +207,9 @@
               <div class="feature-icon rounded-circle bg-primary bg-opacity-10 p-3 mb-4 d-inline-block">
                 <i class="bi bi-people-fill text-primary fs-3"></i>
               </div>
-              <h4 class="card-title mb-3">Communautés locales</h4>
+              <h4 class="card-title mb-3">Prestataires locales</h4>
               <p class="card-text text-muted">
-                Créez ou rejoignez des communautés de Sénégalais et Marocains par ville, région ou centre d'intérêt. Gérez vos membres et partagez des informations.
+                Créez ou rejoignez des Prestataires de Sénégalais et Marocains par ville, région ou centre d'intérêt. Gérez vos membres et partagez des informations.
               </p>
               <ul class="list-unstyled">
                 <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i> Création de communauté</li>
@@ -175,7 +267,7 @@
       <div class="row mb-5">
         <div class="col-lg-8 mx-auto text-center">
           <h2 class="display-5 fw-bold mb-3">Choisissez votre formule</h2>
-          <p class="lead">Gratuit pour les membres, flexible pour les communautés</p>
+          <p class="lead">Gratuit pour les membres, flexible pour les Prestataires</p>
         </div>
       </div>
       
@@ -196,7 +288,7 @@
               
               <ul class="list-unstyled mb-4 flex-grow-1">
                 <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Consultation des annonces</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Rejoindre 3 communautés</li>
+                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Rejoindre 3 Prestataires</li>
                 <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 2 annonces mensuelles</li>
                 <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Contact basique</li>
                 <li class="mb-2"><i class="bi bi-x-circle text-muted me-2"></i> Création de communauté</li>
@@ -243,7 +335,7 @@
               <div class="mb-4">
                 <span class="badge bg-warning mb-3">Professionnel</span>
                 <h4 class="card-title">Pro</h4>
-                <p class="text-muted">Pour prestataires & GP</p>
+                <p class="text-muted">Pour Prestataires & GP</p>
                 <div class="d-flex align-items-baseline mb-3">
                   <span class="display-4 fw-bold">19,99 €</span>
                   <span class="text-muted ms-1">/mois</span>
@@ -411,7 +503,7 @@
           <h5 class="mb-3">Communauté</h5>
           <ul class="list-unstyled">
             <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Créer une communauté</a></li>
-            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Communautés actives</a></li>
+            <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Prestataires actives</a></li>
             <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Événements</a></li>
             <li><a href="#" class="text-muted text-decoration-none">Blog</a></li>
           </ul>

@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { ContactRequest } from './modeles/contact-request';
+import { ContactService } from './contact-service';
 
 interface Priority {
   value: string;
@@ -32,7 +34,7 @@ export class Contact implements OnInit {
     { value: 'urgent', label: 'Urgente', icon: 'bi bi-exclamation-triangle' }
   ];
 
-  constructor(private fb: FormBuilder) {}
+  constructor(private fb: FormBuilder, private contactService: ContactService) {}
 
   ngOnInit() {
     this.initForm();
@@ -57,33 +59,34 @@ export class Contact implements OnInit {
     return this.contactForm.controls;
   }
 
-  onSubmit() {
-    this.submitted = true;
-    
-    if (this.contactForm.invalid) {
-      return;
-    }
+onSubmit() {
+  this.submitted = true;
 
-    this.loading = true;
-    
-    // Simulation d'envoi
-    setTimeout(() => {
-      console.log('Formulaire envoyé:', this.contactForm.value);
-      console.log('Fichiers joints:', this.selectedFiles);
-      
+  if (this.contactForm.invalid) {
+    return;
+  }
+
+  this.loading = true;
+
+  const payload: ContactRequest = this.contactForm.value;
+
+  this.contactService.send(payload).subscribe({
+    next: () => {
       this.formStatus = 'success';
       this.loading = false;
       this.submitted = false;
-      this.contactForm.reset();
-      this.selectedFiles = [];
-      
-      // Réinitialiser les valeurs par défaut
-      this.contactForm.patchValue({
+      this.contactForm.reset({
         newsletter: true,
         contactCopy: true
       });
-    }, 2000);
-  }
+      this.selectedFiles = [];
+    },
+    error: () => {
+      this.formStatus = 'error';
+      this.loading = false;
+    }
+  });
+}
 
   onFileSelected(event: any) {
     const files = event.target.files;

@@ -1,0 +1,433 @@
+<!-- pages/annonces/annonces.component.html -->
+<div class="annonces-page">
+
+  <!-- Hero Section améliorée -->
+  <section class="hero-section bg-primary text-white py-5 mb-5">
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h1 class="display-5 fw-bold mb-3 animate-fade-in">Trouvez les meilleurs services de la diaspora</h1>
+          <p class="lead mb-4 fs-5 animate-fade-in" style="animation-delay: 0.2s;">
+            Plateforme communautaire de confiance pour le transfert d'argent, voyage, transport, 
+            location et plus encore. Des services vérifiés par notre communauté.
+          </p>
+          <div class="d-flex gap-3 animate-fade-in" style="animation-delay: 0.4s;">
+            <button class="btn btn-light btn-lg shadow-strong" routerLink="/inscription">
+              <i class="bi bi-person-plus me-2"></i>Créer un compte gratuit
+            </button>
+            <button class="btn btn-outline-light btn-lg" (click)="scrollToAnnonces()">
+              <i class="bi bi-search me-2"></i>Explorer les annonces
+            </button>
+          </div>
+          <div class="mt-4 text-white-50 small animate-fade-in" style="animation-delay: 0.6s;">
+            <i class="bi bi-shield-check me-2"></i>100% Sécurisé • <i class="bi bi-people me-2"></i>Communauté vérifiée • <i class="bi bi-star me-2"></i>Services évalués
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <div class="position-relative">
+            <i class="bi bi-megaphone display-1 opacity-50"></i>
+            <div class="position-absolute top-50 start-50 translate-middle">
+              <div class="spinner-grow spinner-grow-sm text-white opacity-75"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barre de recherche moderne -->
+  <section class="search-section mb-5">
+    <div class="container">
+      <div class="card shadow-strong border-0 animate-slide-up">
+        <div class="card-body p-4 p-md-5">
+          <h3 class="h5 fw-semibold text-center mb-4 text-dark">
+            <i class="bi bi-funnel me-2"></i>Trouvez le service parfait
+          </h3>
+          
+          <div class="row g-3">
+            <div class="col-lg-5">
+              <div class="input-group input-group-lg shadow-soft">
+                <span class="input-group-text gradient-primary text-white border-0">
+                  <i class="bi bi-search"></i>
+                </span>
+                <input 
+                  type="text" 
+                  class="form-control border-0 ps-0" 
+                  placeholder="Rechercher une annonce, un service, une ville..." 
+                  [(ngModel)]="searchTerm"
+                  (ngModelChange)="onSearchChange()"
+                >
+              </div>
+            </div>
+            
+            <div class="col-lg-3">
+              <div class="input-group input-group-lg shadow-soft">
+                <span class="input-group-text bg-white border-0 text-primary">
+                  <i class="bi bi-tags"></i>
+                </span>
+                <select class="form-select border-0" [(ngModel)]="selectedService" (change)="applyFilters()">
+                  <option value="">Toutes les catégories</option>
+                  <option value="TRANSFERT_ARGENT">💰 Transfert d'argent</option>
+                  <option value="VOYAGE_GP">✈️ Voyage GP</option>
+                  <option value="TRANSPORT_COLIS">🚚 Transport colis</option>
+                  <option value="LOCATION">🏠 Location</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="col-lg-4">
+              <div class="input-group input-group-lg shadow-soft">
+                <span class="input-group-text bg-white border-0 text-primary">
+                  <i class="bi bi-geo-alt"></i>
+                </span>
+                <app-country-select
+                  [showFlag]="true"
+                  [showPhoneCode]="false"
+                  placeholder="Choisir un pays"
+                  (countrySelected)="onCountrySelected($event)">
+                </app-country-select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filtres avancés avec design moderne -->
+          <div class="row mt-4 g-3" *ngIf="showAdvancedFilters">
+            <div class="col-md-3">
+              <label class="form-label text-muted small mb-2">
+                <i class="bi bi-currency-exchange me-1"></i>Prix minimum
+              </label>
+              <div class="input-group shadow-soft">
+                <input type="number" class="form-control" placeholder="Min" [(ngModel)]="minPrice" (change)="applyFilters()">
+                <span class="input-group-text bg-white">MAD</span>
+              </div>
+            </div>
+            
+            <div class="col-md-3">
+              <label class="form-label text-muted small mb-2">
+                <i class="bi bi-currency-exchange me-1"></i>Prix maximum
+              </label>
+              <div class="input-group shadow-soft">
+                <input type="number" class="form-control" placeholder="Max" [(ngModel)]="maxPrice" (change)="applyFilters()">
+                <span class="input-group-text bg-white">MAD</span>
+              </div>
+            </div>
+            
+            <div class="col-md-3">
+              <label class="form-label text-muted small mb-2">
+                <i class="bi bi-sort-down me-1"></i>Trier par
+              </label>
+              <select class="form-select shadow-soft" [(ngModel)]="sortBy" (change)="applySorting()">
+                <option value="date">📅 Plus récent</option>
+                <option value="price_asc">⬆️ Prix croissant</option>
+                <option value="price_desc">⬇️ Prix décroissant</option>
+                <option value="views">👁️ Plus populaires</option>
+              </select>
+            </div>
+            
+            <div class="col-md-3 d-flex align-items-end">
+              <button class="btn btn-outline-secondary w-100 shadow-soft" (click)="resetFilters()">
+                <i class="bi bi-arrow-clockwise me-2"></i>Tout effacer
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button class="btn btn-link text-decoration-none text-primary" 
+                    (click)="showAdvancedFilters = !showAdvancedFilters">
+              <i class="bi bi-funnel me-1"></i>
+              {{ showAdvancedFilters ? 'Réduire les filtres' : 'Plus de filtres' }}
+              <i class="bi bi-chevron-down ms-1" [class.bi-chevron-up]="showAdvancedFilters"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catégories avec design moderne -->
+  <section class="categories-section mb-5">
+    <div class="container">
+      <h2 class="h4 fw-bold mb-4 text-dark">
+        <i class="bi bi-grid-3x3-gap me-2"></i>Catégories populaires
+      </h2>
+      <div class="row g-4">
+        <!-- CORRECTION : Syntaxe correcte pour *ngFor avec index -->
+        <div class="col-md-3 col-6" *ngFor="let category of categories; let i = index">
+          <div class="card category-card h-100 border-0 shadow-medium hover-shadow-strong"
+               [class.active]="selectedService === category.id"
+               (click)="selectedService = category.id; applyFilters()" 
+               role="button"
+               [style.animation-delay]="'0.' + i + 's'">
+            
+            <div class="card-body text-center p-4">
+              <div class="mb-3">
+                <div class="mx-auto rounded-circle p-3 shadow-soft mb-2"
+                     [ngClass]="{
+                       'gradient-primary': category.color === 'primary',
+                       'gradient-success': category.color === 'success',
+                       'gradient-warning': category.color === 'warning',
+                       'gradient-info': category.color === 'info'
+                     }"
+                     style="width: 70px; height: 70px;">
+                  <i [class]="category.icon + ' fs-4 text-white'"></i>
+                </div>
+              </div>
+              <h6 class="fw-bold mb-2 text-dark">{{ category.name }}</h6>
+              <span class="badge bg-light text-dark px-3 py-1 rounded-pill">
+                {{ category.count }} annonces
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Liste des annonces avec nouveau design -->
+  <section class="annonces-section mb-5" #annoncesSection>
+    <div class="container">
+      <!-- En-tête avec statistiques -->
+      <div class="d-flex justify-content-between align-items-center mb-4" *ngIf="!isLoading && filteredAnnonces.length > 0">
+        <div>
+          <h2 class="h4 fw-bold mb-0 text-dark">
+            <span *ngIf="selectedService && selectedService !== 'all'">
+              <i [class]="getServiceIcon(selectedService) + ' me-2'"></i>{{ getCategoryName(selectedService) }}
+            </span>
+            <span *ngIf="!selectedService || selectedService === 'all'">
+              <i class="bi bi-grid me-2"></i>Toutes les annonces
+            </span>
+            <span class="text-muted fs-6"> • {{ filteredAnnonces.length }} résultats</span>
+          </h2>
+          <p class="text-muted small mb-0">
+            <i class="bi bi-info-circle me-1"></i>Toutes nos annonces sont vérifiées par la communauté
+          </p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="d-none d-md-flex align-items-center gap-2">
+            <span class="text-muted small">Vue :</span>
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-outline-primary active">
+                <i class="bi bi-grid"></i>
+              </button>
+              <button type="button" class="btn btn-outline-primary">
+                <i class="bi bi-list"></i>
+              </button>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="text-muted small">Trier :</span>
+            <select class="form-select form-select-sm w-auto shadow-soft" [(ngModel)]="sortBy" (change)="applySorting()">
+              <option value="date">📅 Plus récent</option>
+              <option value="price_asc">💰 Prix croissant</option>
+              <option value="price_desc">💰 Prix décroissant</option>
+              <option value="views">👁️ Plus vues</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- États de chargement/erreur -->
+      <div class="text-center py-5" *ngIf="isLoading">
+        <div class="spinner-grow text-primary" role="status" style="width: 3rem; height: 3rem;">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+        <p class="mt-3 text-muted">Recherche des meilleures annonces...</p>
+      </div>
+
+      <div class="alert alert-danger border-0 shadow-soft" role="alert" *ngIf="errorMessage && !isLoading">
+        <div class="d-flex align-items-center">
+          <i class="bi bi-exclamation-triangle-fill me-3 fs-4"></i>
+          <div class="flex-grow-1">
+            <h5 class="alert-heading mb-1">Erreur de chargement</h5>
+            <p class="mb-0">{{ errorMessage }}</p>
+          </div>
+          <button class="btn btn-outline-danger btn-sm" (click)="loadAnnonces()">
+            <i class="bi bi-arrow-clockwise me-1"></i>Réessayer
+          </button>
+        </div>
+      </div>
+
+      <!-- État vide -->
+      <div class="text-center py-5" *ngIf="!isLoading && !errorMessage && filteredAnnonces.length === 0">
+        <div class="mb-4">
+          <div class="bg-light rounded-circle p-4 d-inline-block">
+            <i class="bi bi-search display-4 text-muted"></i>
+          </div>
+        </div>
+        <h3 class="h4 mb-3 text-dark">Aucune annonce trouvée</h3>
+        <p class="text-muted mb-4">Essayez de modifier vos critères de recherche ou élargissez votre recherche</p>
+        <button class="btn btn-primary px-4" (click)="resetFilters()">
+          <i class="bi bi-arrow-clockwise me-2"></i>Réinitialiser les filtres
+        </button>
+      </div>
+
+      <!-- Grid des annonces moderne - CORRECTION ICI -->
+      <div class="row g-4" *ngIf="!isLoading && filteredAnnonces.length > 0">
+        <div class="col-xl-3 col-lg-4 col-md-6" 
+             *ngFor="let annonce of paginatedAnnonces; trackBy: trackByAnnonce; let i = index">
+          
+          <div class="card annonce-card h-100 border-0 shadow-medium hover-shadow-strong animate-stagger"
+               (click)="viewAnnonceDetails(annonce)"
+               [attr.data-index]="i">
+            
+            <!-- Badge statut -->
+            <div class="status-badge" [ngClass]="{'active': annonce.isActive, 'expired': !annonce.isActive}">
+              {{ annonce.isActive ? 'Disponible' : 'Terminé' }}
+            </div>
+
+            <!-- En-tête avec catégorie -->
+            <div class="card-header border-0 bg-transparent pt-4 pb-0">
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="badge px-3 py-1" 
+                      [ngClass]="getBadgeColor(annonce.serviceType)">
+                  <i [class]="getServiceIcon(annonce.serviceType) + ' me-1'"></i>
+                  {{ getCategoryName(annonce.serviceType) }}
+                </span>
+                <span class="text-muted small">
+                  <i class="bi bi-eye me-1"></i>{{ annonce.views }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Image/Icone -->
+            <div class="card-img-top position-relative overflow-hidden">
+              <div class="bg-gradient-light text-center py-5">
+                <div class="position-relative">
+                  <i [class]="getServiceIcon(annonce.serviceType) + ' display-4'"
+                     [ngClass]="{
+                       'text-primary': getServiceColor(annonce.serviceType) === 'primary',
+                       'text-success': getServiceColor(annonce.serviceType) === 'success',
+                       'text-warning': getServiceColor(annonce.serviceType) === 'warning',
+                       'text-info': getServiceColor(annonce.serviceType) === 'info'
+                     }"></i>
+                </div>
+              </div>
+              <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-to-t from-white/80 to-transparent">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <h5 class="card-title fw-bold mb-1 text-dark line-clamp-2">{{ annonce.titre }}</h5>
+                    <div class="d-flex align-items-center text-muted small">
+                      <i class="bi bi-geo-alt me-1"></i>
+                      <span class="truncate">{{ annonce.location }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Corps de la carte -->
+            <div class="card-body pt-3">
+              <p class="card-text text-muted mb-3 line-clamp-3 small">
+                {{ annonce.description | slice:0:120 }}...
+              </p>
+              
+              <!-- Informations supplémentaires -->
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <div class="bg-light rounded p-2 text-center">
+                    <div class="text-muted small mb-1">Prix</div>
+                    <div class="fw-bold text-primary">{{ formatPrice(annonce.prix, annonce.currency) }}</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="bg-light rounded p-2 text-center">
+                    <div class="text-muted small mb-1">Date</div>
+                    <div class="fw-bold text-dark">{{ getRelativeTime(annonce.createdAt) }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Communauté -->
+              <div class="community-info pt-3 border-top">
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0">
+                    <div class="community-avatar">
+                      <i class="bi bi-people"></i>
+                    </div>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <div class="text-muted small">Par la communauté</div>
+                    <div class="fw-bold text-dark">{{ annonce.community?.name || 'Diaspora' }}</div>
+                  </div>
+                  <div class="flex-shrink-0">
+                    <span class="badge bg-light text-dark">
+                      <i class="bi bi-star-fill text-warning me-1"></i>4.8
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pied de carte avec CTA -->
+            <div class="card-footer bg-transparent border-0 pb-4">
+              <button class="btn btn-primary w-100 rounded-pill shadow-soft" 
+                      (click)="viewAnnonceDetails(annonce); $event.stopPropagation()">
+                <i class="bi bi-eye me-2"></i>Voir les détails
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination améliorée -->
+      <nav class="mt-5" *ngIf="totalPages > 1">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <a class="page-link rounded-circle mx-1" (click)="goToPage(currentPage - 1)" aria-label="Précédent">
+              <i class="bi bi-chevron-left"></i>
+            </a>
+          </li>
+          <li class="page-item" *ngFor="let page of getPageNumbers()" [class.active]="page === currentPage">
+            <a class="page-link rounded-circle mx-1" (click)="goToPage(page)">
+              {{ page }}
+            </a>
+          </li>
+          <li class="page-item" [class.disabled]="currentPage === totalPages">
+            <a class="page-link rounded-circle mx-1" (click)="goToPage(currentPage + 1)" aria-label="Suivant">
+              <i class="bi bi-chevron-right"></i>
+            </a>
+          </li>
+        </ul>
+        <div class="text-center mt-2">
+          <small class="text-muted">Page {{ currentPage }} sur {{ totalPages }} • {{ filteredAnnonces.length }} annonces</small>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- CTA Section avec design premium -->
+  <section class="cta-section py-5">
+    <div class="container position-relative">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <div class="bg-white rounded-4 p-5 shadow-strong">
+            <div class="mb-4">
+              <div class="bg-primary bg-opacity-10 rounded-circle p-3 d-inline-block">
+                <i class="bi bi-rocket-takeoff display-4 text-primary"></i>
+              </div>
+            </div>
+            <h2 class="h2 fw-bold mb-3">Proposez vos services à la communauté</h2>
+            <p class="lead text-muted mb-4">
+              Rejoignez des milliers de membres de la diaspora et développez votre activité.
+              Publiez vos annonces gratuitement dès aujourd'hui !
+            </p>
+            <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+              <button class="btn btn-primary btn-lg px-4 py-3 shadow-strong rounded-pill" routerLink="/register">
+                <i class="bi bi-person-plus me-2"></i>Commencer gratuitement
+              </button>
+              <button class="btn btn-outline-primary btn-lg px-4 py-3 rounded-pill" routerLink="/login">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+              </button>
+            </div>
+            <div class="mt-4 text-muted small">
+              <i class="bi bi-shield-check me-1"></i>Sécurisé • 
+              <i class="bi bi-currency-exchange me-1 ms-2"></i>0% de commission • 
+              <i class="bi bi-headset me-1 ms-2"></i>Support 7j/7
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
