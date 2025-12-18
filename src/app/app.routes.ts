@@ -39,7 +39,7 @@ export const routes: Routes = [
   },
   {
     title: 'YobMaSen | Annonces',
-    path: 'annonces/:uid',
+    path: 'annonces/:id',
     component: AnnonceDetails
   }
 

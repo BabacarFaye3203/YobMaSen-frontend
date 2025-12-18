@@ -147,9 +147,9 @@ private getMockAnnonces(): Observable<Annonce[]> {
   }
 
   // Récupérer les annonces similaires - Version corrigée
-  getSimilarAnnonces(annonceId: string, serviceType: string): Observable<Annonce[]> {
+  getSimilarAnnonces(annonceUuid: string, serviceType: string): Observable<Annonce[]> {
     // Cette route devrait être publique
-    return this.http.get<{data: Annonce[]}>(`${this.apiUrl}/${annonceId}/similar`, {
+    return this.http.get<{data: Annonce[]}>(`${this.apiUrl}/public/${annonceUuid}`, {
       params: new HttpParams().set('serviceType', serviceType)
     }).pipe(
       map(response => response.data || []),
@@ -157,7 +157,7 @@ private getMockAnnonces(): Observable<Annonce[]> {
         console.error('Erreur lors du chargement des annonces similaires:', error);
         // Fallback: récupérer les annonces de la même catégorie
         return this.getAnnoncesByCategory(serviceType).pipe(
-          map(annonces => annonces.filter(a => a.uuid !== annonceId).slice(0, 4))
+          map(annonces => annonces.filter(a => a.uuid !== annonceUuid).slice(0, 4))
         );
       })
     );

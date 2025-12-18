@@ -28,45 +28,46 @@ export class AnnonceDetails implements OnInit, OnDestroy {
     private annonceService: PublicAnnonceService
   ) {}
 
-  ngOnInit(): void {
-    this.loadAnnonceDetails();
-  }
-
-  loadAnnonceDetails(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (!id) {
-      this.router.navigate(['/annonces']);
-      return;
-    }
-
-    const subscription = this.annonceService.getAnnonceById(id).subscribe({
-      next: (annonce) => {
-        this.annonce = annonce;
-        this.isLoading = false;
-        
-        // Incrémenter les vues
-        this.annonceService.incrementViews(id).subscribe();
-        
-        // Charger les annonces similaires
-        if (annonce.serviceType) {
-          this.loadSimilarAnnonces(annonce);
-        }
-      },
-      error: (error) => {
-        this.errorMessage = 'Annonce non trouvée ou supprimée';
-        this.isLoading = false;
-        console.error('Erreur:', error);
+ ngOnInit(): void {
+  this.subscriptions.push(
+    this.route.paramMap.subscribe(params => {
+      const id = params.get('id');
+      if (!id) {
+        this.router.navigate(['/annonces']);
+        return;
       }
-    });
-    
-    this.subscriptions.push(subscription);
-  }
+      this.fetchAnnonce(id);
+    })
+  );
+}
+
+fetchAnnonce(id: string): void {
+  this.isLoading = true;
+
+  this.annonceService.getAnnonceById(id).subscribe({
+    next: (annonce) => {
+      this.annonce = annonce;
+      this.isLoading = false;
+
+      this.annonceService.incrementViews(id).subscribe();
+
+      if (annonce.serviceType) {
+        this.loadSimilarAnnonces(annonce);
+      }
+    },
+    error: () => {
+      this.errorMessage = 'Annonce non trouvée';
+      this.isLoading = false;
+    }
+  });
+}
+
 
   loadSimilarAnnonces(annonce: Annonce): void {
     const subscription = this.annonceService.getSimilarAnnonces(
-      annonce.uuid || annonce.uuid, 
-      annonce.serviceType
-    ).subscribe({
+  annonce.uuid,
+  annonce.serviceType
+).subscribe({
       next: (annonces) => {
         this.similarAnnonces = annonces.filter(a => 
           (a.id !== annonce.id && a.uuid !== annonce.uuid)

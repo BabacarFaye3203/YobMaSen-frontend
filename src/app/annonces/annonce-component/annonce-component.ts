@@ -426,7 +426,7 @@ applyFilters(): void {
   }
   
   viewAnnonceDetails(annonce: Annonce): void {
-    this.router.navigate(['/annonces', annonce.id]);
+    this.router.navigate(['/annonces', annonce.uuid]);
   }
   
   // Méthodes utilitaires pour le template
