@@ -61,7 +61,7 @@ fetchAnnonce(id: string): void {
     }
   });
 }
-
+// lkj
 
   loadSimilarAnnonces(annonce: Annonce): void {
     const subscription = this.annonceService.getSimilarAnnonces(
