@@ -1,0 +1,29 @@
+/* annonce-details.css */
+.annonce-details-page {
+  min-height: calc(100vh - 200px);
+}
+
+.annonce-description {
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.badge {
+  font-weight: 500;
+}
+
+.list-group-item:hover {
+  background-color: #f8f9fa;
+  transform: translateX(5px);
+  transition: all 0.3s ease;
+}
+
+.input-group .btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}

@@ -1,5 +1,5 @@
 // pages/annonces/annonces.component.ts
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
@@ -54,34 +54,32 @@ export class AnnonceComponent implements OnInit, OnDestroy {  // Changer le nom 
   selectedCountryCode: string = '';
   selectedRegion: string = '';
   selectedCountryName: string = '';
+  paginatedAnnonces: Annonce[] = [];
 
   constructor(
     private annonceService: PublicAnnonceService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) {}
- ngOnInit(): void {
-  // Gérer la recherche en temps réel
-  const searchSub = this.searchSubject.pipe(
-    debounceTime(500),
-    distinctUntilChanged()
-  ).subscribe(searchTerm => {
-    this.filters.search = searchTerm;
-    this.applyFilters();
-  });
-  this.subscriptions.push(searchSub);
+  ngOnInit(): void {
+  // Initialiser paginatedAnnonces comme tableau vide
+  this.paginatedAnnonces = [];
+  
+  // Puis charger les annonces
+  this.loadAnnonces();
 
-  // Récupérer la catégorie depuis l'URL (si existante)
-  this.route.paramMap.subscribe(paramMap => {
-    const category = paramMap.get('category');
-    this.selectedService = category || 'all';
-    this.filters.serviceType = (this.selectedService !== 'all') ? this.selectedService : undefined;
-
-    // Toujours charger les annonces
-    this.loadAnnonces();
-  });
+  // Recherche en temps réel après que l'utilisateur saisit quelque chose
+  this.subscriptions.push(
+    this.searchSubject.pipe(
+      debounceTime(500),
+      distinctUntilChanged()
+    ).subscribe(term => {
+      this.filters.search = term;
+      this.applyFilters();
+    })
+  );
 }
-
   
   onCountrySelected(country: any): void {
     if (country) {
@@ -107,92 +105,112 @@ export class AnnonceComponent implements OnInit, OnDestroy {  // Changer le nom 
     this.selectedCountryName = '';
     this.applyFilters();
   }
- loadAnnonces(): void {
+loadAnnonces(): void {
   this.isLoading = true;
   this.errorMessage = '';
 
-  // Nettoyer les filtres avant l'appel
-  const activeFilters: AnnonceFilters = { ...this.filters };
-  if (this.selectedService && this.selectedService !== 'all') {
-    activeFilters.serviceType = this.selectedService;
-  } else {
-    delete activeFilters.serviceType;
-  }
+  this.annonceService.getAnnonces().subscribe({
+    next: (data) => {
+      console.log("Annonces reçues depuis l'API:", data);
+      this.annonces = data;
 
-  const subscription = this.annonceService.getPublicAnnonces(activeFilters).subscribe({
-    next: (annonces) => {
-      console.log('Annonces chargées:', annonces); // DEBUG
-      this.annonces = annonces || [];
+      // IMPORTANT: Initialiser filteredAnnonces avec TOUTES les annonces au départ
       this.filteredAnnonces = [...this.annonces];
-
-      // Appliquer les filtres supplémentaires (localisation, prix)
-      this.applyFilters();
-
-      // Trier, mettre à jour les catégories et pagination
+      
+      // Appliquer le tri par défaut
       this.applySorting();
-      this.updateCategoryCounts();
+      
+      // Calculer la pagination
       this.calculatePagination();
+      
+      // Mettre à jour les annonces paginées
+      this.applyPagination();
+      
+      // Mettre à jour les compteurs de catégories
+      this.updateCategoryCounts();
 
       this.isLoading = false;
+      this.cdr.detectChanges(); // Forcer la détection des changements
     },
-    error: (error) => {
-      this.errorMessage = 'Erreur lors du chargement des annonces. Veuillez réessayer.';
+    error: (err) => {
+      console.error(err);
+      this.errorMessage = 'Impossible de charger les annonces.';
       this.isLoading = false;
-      console.error('Erreur:', error);
 
-      // Fallback avec données mockées
+      // Fallback si erreur API
       this.loadMockData();
     }
   });
-
-  this.subscriptions.push(subscription);
 }
 
+applyPagination(): void {
+  const start = (this.currentPage - 1) * this.itemsPerPage;
+  const end = start + this.itemsPerPage;
+  
+  // S'assurer que filteredAnnonces existe
+  if (this.filteredAnnonces && this.filteredAnnonces.length > 0) {
+    this.paginatedAnnonces = this.filteredAnnonces.slice(start, end);
+  } else {
+    this.paginatedAnnonces = [];
+  }
+  
+  console.log('Paginated annonces:', this.paginatedAnnonces); // Debug
+}
 applyFilters(): void {
+  console.log('Applying filters...'); // Debug
+  
+  // Toujours filtrer depuis toutes les annonces
   this.filteredAnnonces = this.annonces.filter(annonce => {
-    // Filtre par pays
-    if (this.selectedCountryName) {
-      const location = (annonce.location || '').toLowerCase();
-      const country = this.selectedCountryName.toLowerCase();
-      if (!location.includes(country)) return false;
-    }
-
-    // Filtre par recherche
-    if (this.filters.search) {
-      const search = this.filters.search.toLowerCase();
-      const matchesSearch =
-        (annonce.titre?.toLowerCase() || '').includes(search) ||
-        (annonce.description?.toLowerCase() || '').includes(search) ||
-        (annonce.location?.toLowerCase() || '').includes(search);
-      if (!matchesSearch) return false;
-    }
-
-    // Filtre par serviceType (catégorie)
-    if (this.selectedService && this.selectedService !== 'all') {
-      if (annonce.serviceType !== this.selectedService) return false;
-    }
-
-    // Filtre par localisation précise
-    if (this.selectedLocation) {
-      if (!(annonce.location?.toLowerCase() || '').includes(this.selectedLocation.toLowerCase())) {
+    // Filtre texte
+    if (this.searchTerm) {
+      const s = this.searchTerm.toLowerCase();
+      const titre = annonce.titre?.toLowerCase() || '';
+      const description = annonce.description?.toLowerCase() || '';
+      const location = annonce.location?.toLowerCase() || '';
+      
+      if (!titre.includes(s) && !description.includes(s) && !location.includes(s)) {
         return false;
       }
     }
 
-    // Filtre par prix
-    if (annonce.prix !== undefined && annonce.prix !== null) {
-      if (this.minPrice !== undefined && annonce.prix < this.minPrice) return false;
-      if (this.maxPrice !== undefined && annonce.prix > this.maxPrice) return false;
+    // Filtre service
+    if (this.selectedService && this.selectedService !== 'all') {
+      if (annonce.serviceType !== this.selectedService) return false;
     }
+
+    // Filtre pays
+    if (this.selectedCountryName) {
+      const annonceLocation = annonce.location?.toLowerCase() || '';
+      const country = this.selectedCountryName.toLowerCase();
+      if (!annonceLocation.includes(country)) {
+        return false;
+      }
+    }
+
+    // Filtre prix
+    if (this.minPrice !== undefined && (annonce.prix ?? 0) < this.minPrice) return false;
+    if (this.maxPrice !== undefined && (annonce.prix ?? 0) > this.maxPrice) return false;
 
     return true;
   });
 
-  // Trier, pagination et reset page
+  console.log('Filtered annonces:', this.filteredAnnonces); // Debug
+
+  // Tri
   this.applySorting();
+
+  // Pagination
   this.currentPage = 1;
   this.calculatePagination();
+  this.applyPagination();
+
+  // Mise à jour catégories
+  this.updateCategoryCounts();
+  
+  // Forcer la détection des changements
+  this.cdr.detectChanges();
 }
+
 
   // Méthode de fallback avec données mockées CORRIGÉE
   private loadMockData(): void {
@@ -382,11 +400,11 @@ applyFilters(): void {
     this.totalPages = Math.ceil(this.filteredAnnonces.length / this.itemsPerPage);
   }
   
-  get paginatedAnnonces(): Annonce[] {
-    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
-    const endIndex = startIndex + this.itemsPerPage;
-    return this.filteredAnnonces.slice(startIndex, endIndex);
-  }
+  // get paginatedAnnonces(): Annonce[] {
+  //   const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+  //   const endIndex = startIndex + this.itemsPerPage;
+  //   return this.filteredAnnonces.slice(startIndex, endIndex);
+  // }
   
   goToPage(page: number): void {
     if (page >= 1 && page <= this.totalPages) {

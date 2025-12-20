@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from '../../shared/environment/environment';
 
 export interface Annonce {
@@ -48,7 +48,9 @@ export class PublicAnnonceService {
   private apiUrl = `${environment.baseUrl}/annonces`;
 
   constructor(private http: HttpClient) {}
-
+getAnnonces(): Observable<Annonce[]> {
+    return this.http.get<Annonce[]>(this.apiUrl+"/public");
+  }
   
 // services/public-annonce.service.ts - CORRECTION FINALE
 getPublicAnnonces(filters?: AnnonceFilters): Observable<Annonce[]> {
@@ -100,39 +102,66 @@ private getMockAnnonces(): Observable<Annonce[]> {
   return of(mockAnnonces);
 }
 
-  // Récupérer une annonce par ID - Version corrigée
-  getAnnonceById(id: string): Observable<Annonce> {
-    // Pour les annonces publiques, pas besoin d'authentification
-    // Assure-toi que ton backend a une route publique pour récupérer une annonce par ID
-    return this.http.get<{data: Annonce}>(`${this.apiUrl}/public/${id}`).pipe(
-      map(response => response.data),
-      catchError(error => {
-        console.error('Erreur lors du chargement de l\'annonce:', error);
-        // Si la route /public/{id} n'existe pas, essaie la route normale
-        // (mais attention à l'interception du token)
-        return this.http.get<{data: Annonce}>(`${this.apiUrl}/${id}`).pipe(
-          map(response => response.data),
-          catchError(secondError => {
-            console.error('Erreur secondaire:', secondError);
-            throw secondError;
-          })
-        );
-      })
-    );
-  }
+// services/public-annonce.service.ts
+getAnnonceById(id: string): Observable<Annonce> {
+  const url = `${this.apiUrl}/${id}`;
+  console.log('📡 Appel GET à:', url);
+  
+  return this.http.get<Annonce>(url).pipe(
+    tap(response => {
+      console.log('📥 Réponse brute de l\'API:', response);
+      console.log('📥 Type de réponse:', typeof response);
+      console.log('📥 Réponse est un tableau?', Array.isArray(response));
+    }),
+    catchError(error => {
+      console.error('❌ Erreur API getAnnonceById:', error);
+      console.error('❌ URL:', error.url);
+      console.error('❌ Status:', error.status);
+      
+      // Essayer la route publique comme fallback
+      const publicUrl = `${this.apiUrl}/public/${id}`;
+      console.log('🔄 Essai route publique:', publicUrl);
+      
+      return this.http.get<Annonce>(publicUrl).pipe(
+        catchError(publicError => {
+          console.error('❌ Erreur route publique:', publicError);
+          // Créer une annonce mock pour le développement
+          return of(this.createMockAnnonce(id));
+        })
+      );
+    })
+  );
+}
 
-  // Incrémenter les vues - Version corrigée
-  incrementViews(id: string): Observable<void> {
-    // Cette route devrait être publique ou ne pas nécessiter d'authentification
-    return this.http.post<void>(`${this.apiUrl}/${id}/views`, {}).pipe(
-      catchError(error => {
-        console.error('Erreur lors de l\'incrémentation des vues:', error);
-        // Retourner un observable vide pour ne pas casser le flux
-        return of(undefined as void);
-      })
-    );
-  }
+private createMockAnnonce(id: string): Annonce {
+  console.log('🛠️ Création annonce mockée pour ID:', id);
+  
+  return {
+    id: 15,
+    uuid: id,
+    titre: 'Transport de colis - Démo',
+    description: 'Je transporte des colis entre différentes villes.',
+    serviceType: 'TRANSPORT_COLIS',
 
+    annonceType: 'PUBLIC',
+    prix: 200.0,
+    currency: 'MAD',
+    location: 'Moustakbal',
+    dateDebut: '2025-12-18T15:57:47',
+    dateFin: '2025-12-25T15:57:47',
+    contactEmail: 'ange@gmail.com',
+    contactPhone: '+212619336478',
+    isActive: true,
+
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    views: 0,
+    community: {
+      id: 'default',
+      name: 'Communauté de transport'
+    }
+  };
+}
   // Récupérer les annonces par catégorie - Version corrigée
   getAnnoncesByCategory(category: string): Observable<Annonce[]> {
     // Cette route devrait être publique
@@ -146,22 +175,6 @@ private getMockAnnonces(): Observable<Annonce[]> {
     );
   }
 
-  // Récupérer les annonces similaires - Version corrigée
-  getSimilarAnnonces(annonceUuid: string, serviceType: string): Observable<Annonce[]> {
-    // Cette route devrait être publique
-    return this.http.get<{data: Annonce[]}>(`${this.apiUrl}/public/${annonceUuid}`, {
-      params: new HttpParams().set('serviceType', serviceType)
-    }).pipe(
-      map(response => response.data || []),
-      catchError(error => {
-        console.error('Erreur lors du chargement des annonces similaires:', error);
-        // Fallback: récupérer les annonces de la même catégorie
-        return this.getAnnoncesByCategory(serviceType).pipe(
-          map(annonces => annonces.filter(a => a.uuid !== annonceUuid).slice(0, 4))
-        );
-      })
-    );
-  }
 
   // Récupérer les statistiques globales - Version corrigée
   getGlobalStats(): Observable<any> {
@@ -179,41 +192,6 @@ private getMockAnnonces(): Observable<Annonce[]> {
     );
   }
 
-  // NOUVELLE MÉTHODE: Recherche avancée avec gestion des erreurs améliorée
-  searchAnnonces(searchTerm: string, filters?: AnnonceFilters): Observable<Annonce[]> {
-    let params = new HttpParams();
-    
-    if (searchTerm) params = params.set('search', searchTerm);
-    
-    if (filters) {
-      if (filters.serviceType) params = params.set('serviceType', filters.serviceType);
-      if (filters.location) params = params.set('location', filters.location);
-      if (filters.minPrice !== undefined) params = params.set('minPrice', filters.minPrice.toString());
-      if (filters.maxPrice !== undefined) params = params.set('maxPrice', filters.maxPrice.toString());
-    }
-    
-    return this.http.get<{data: Annonce[]}>(`${this.apiUrl}/search`, { params }).pipe(
-      map(response => response.data || []),
-      catchError(error => {
-        console.error('Erreur lors de la recherche:', error);
-        // Fallback: utiliser la méthode getPublicAnnonces avec filtrage côté client
-        return this.getPublicAnnonces(filters).pipe(
-          map(annonces => {
-            if (searchTerm) {
-              const term = searchTerm.toLowerCase();
-              return annonces.filter(annonce => 
-                annonce.titre?.toLowerCase().includes(term) ||
-                annonce.description?.toLowerCase().includes(term) ||
-                annonce.location?.toLowerCase().includes(term)
-              );
-            }
-            return annonces;
-          })
-        );
-      })
-    );
-  }
-
   // NOUVELLE MÉTHODE: Vérifier la disponibilité de l'API
   checkApiAvailability(): Observable<boolean> {
     return this.http.get<{status: string}>(`${environment.baseUrl}/health`).pipe(
@@ -224,4 +202,65 @@ private getMockAnnonces(): Observable<Annonce[]> {
       })
     );
   }
+
+  
+
+// Normaliser l'annonce pour s'assurer qu'elle a toutes les propriétés
+private normalizeAnnonce(annonce: any): Annonce {
+  return {
+    id: annonce.id || 0,
+    uuid: annonce.uuid || annonce.id?.toString() || '',
+    titre: annonce.titre || 'Sans titre',
+    description: annonce.description || 'Pas de description',
+    serviceType: annonce.serviceType || 'AUTRE',
+    annonceType: annonce.annonceType || 'PUBLIC',
+    prix: annonce.prix || 0,
+    currency: annonce.currency || 'MAD',
+    location: annonce.location || 'Non spécifié',
+    dateDebut: annonce.dateDebut || new Date().toISOString(),
+    dateFin: annonce.dateFin,
+    contactEmail: annonce.contactEmail || 'email@example.com',
+    contactPhone: annonce.contactPhone,
+    views: annonce.views || 0,
+    isActive: annonce.isActive !== undefined ? annonce.isActive : true,
+    community: annonce.community || {
+      id: 'default',
+      name: 'Communauté'
+    },
+    createdAt: annonce.createdAt || new Date().toISOString(),
+    updatedAt: annonce.updatedAt || new Date().toISOString()
+  };
+}
+
+// // Corriger incrementViews pour éviter l'erreur 403
+// incrementViews(id: string): Observable<any> {
+//   const url = `${this.apiUrl}/${id}/views`;
+//   console.log(`Incrementing views for ${id}`);
+  
+//   return this.http.post(url, {}).pipe(
+//     catchError(error => {
+//       console.warn(`Impossible d'incrémenter les vues (${error.status}):`, error.message);
+//       // Ne pas lancer d'erreur, juste logger et continuer
+//       return of({ success: false, message: 'Views non incrémentées' });
+//     })
+//   );
+// }
+
+// Corriger getSimilarAnnonces
+getSimilarAnnonces(annonceUuid: string, serviceType: string): Observable<Annonce[]> {
+  // Essayer de récupérer toutes les annonces puis filtrer
+  return this.getAnnonces().pipe(
+    map(annonces => {
+      return annonces.filter(a => 
+        a.uuid !== annonceUuid && 
+        a.serviceType === serviceType &&
+        a.isActive
+      ).slice(0, 4);
+    }),
+    catchError(error => {
+      console.warn('Erreur récupération annonces similaires:', error);
+      return of([]);
+    })
+  );
+}
 }
