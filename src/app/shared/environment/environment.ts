@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-   baseUrl: 'https://unformalistic-hoyt-verisimilarly.ngrok-free.dev/api/v1',
+   baseUrl: 'http:localhost:8081/api/v1',
 };
