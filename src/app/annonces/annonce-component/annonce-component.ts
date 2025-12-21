@@ -446,7 +446,7 @@ applyFilters(): void {
   viewAnnonceDetails(annonce: Annonce): void {
     this.router.navigate(['/annonces', annonce.uuid]);
   }
-  
+  // jdhfhf
   // Méthodes utilitaires pour le template
   getCategoryName(serviceType: string): string {
     const category = this.categories.find(c => c.id === serviceType);
